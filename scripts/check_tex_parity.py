@@ -21,8 +21,6 @@ def main():
     assert "Lluis Eriksson" in tex
     assert "Lluís" not in tex and "Llu\\'is" not in tex
     assert "—" not in tex and "–" not in tex
-    # Exclude LaTeX options/comments/verbatim/command flags like --fresh
-    prose_lines = []
     in_verb = False
     for line in tex.splitlines():
         if "\\begin{verbatim}" in line:
@@ -35,16 +33,12 @@ def main():
             continue
         cleaned = line.replace("leanchecker --fresh", "leanchecker FRESH")
         assert "--" not in cleaned, f"Found '--' in prose line: {line}"
-        prose_lines.append(line)
 
-    # 2. Check no hardcoded 40-char git commit SHAs
+    # 2. Check no hardcoded 40-char git commit SHAs and no "axiom-free"
     assert not re.search(r"\b[0-9a-f]{40}\b", tex), "Hardcoded git commit SHA found in main.tex"
+    assert "axiom-free" not in tex.lower() and "axiom free" not in tex.lower()
 
-    # 3. Check no "axiom-free" claim
-    assert "axiom-free" not in tex.lower()
-    assert "axiom free" not in tex.lower()
-
-    # 4. Parse Table 1 (tab:thresholds) real cells against summary.json
+    # 3. Parse Table 1 (tab:thresholds) real cells against summary.json
     m_t1 = re.search(r"\\label\{tab:thresholds\}(.*?)\\end\{tabular\}", tex, re.S)
     assert m_t1, "Table 1 not found"
     t1_rows = []
@@ -60,29 +54,40 @@ def main():
             f"Table 1 mismatch: {got} vs {exp}"
         )
 
-    # 5. Parse Table 2 (tab:exact-cases) real cells against summary.json
+    # 4. Parse Table 2 (tab:exact-cases) real cells against summary.json
     m_t2 = re.search(r"\\label\{tab:exact-cases\}(.*?)\\end\{tabular\}", tex, re.S)
     assert m_t2, "Table 2 not found"
+
     def norm_int(s):
         return int(s.replace("{", "").replace("}", "").replace(",", "").strip())
+
     t2_map = {}
     for line in m_t2.group(1).splitlines():
         line = line.strip()
         if line.startswith("$I_{"):
             cells = [c.strip().rstrip("\\").strip() for c in line.split("&")]
-            t2_map[cells[0]] = [norm_int(cells[1]), norm_int(cells[2]), norm_int(cells[3]), norm_int(cells[4]), norm_int(cells[5])]
-    assert len(t2_map) == 6
-    assert t2_map["$I_{14,2}$"] == [4, 6, 6461, 91, 1729]
-    assert t2_map["$I_{19,3}$"] == [4, 7, 93993, 969, 31977]
-    assert t2_map["$I_{24,4}$"] == [4, 8, 1269301, 10626, 330165]
-    for s in summary["small_exact"]:
-        key = f"$I_{{{s['n']},{s['d']}}}$"
-        assert t2_map[key] == [
-            s["k"], s["target"], s["total_subsets_d_to_target"],
-            s["interval_counts"][str(s["d"])], s["interval_counts"][str(s["target"])]
-        ], f"Table 2 mismatch for {key}: {t2_map[key]} vs {s}"
+            t2_map[cells[0]] = [norm_int(cells[i]) for i in range(1, 7)]
+    assert len(t2_map) == 7
 
-    # 6. Parse Table 3 (tab:lean) declarations verbatim against AuditAxioms.lean
+    for s in summary["small_exact"] + [summary["I_17_2"], summary["I_19_3"], summary["I_24_4"]]:
+        key = f"$I_{{{s['n']},{s['d']}}}$"
+        exp = [
+            s["k"],
+            s["target"],
+            s["total_subsets_d_to_target"],
+            s["covered_above_target_checked"],
+            s["interval_counts"][str(s["d"])],
+            s["interval_counts"][str(s["target"])],
+        ]
+        assert t2_map[key] == exp, f"Table 2 mismatch for {key}: {t2_map[key]} vs {exp}"
+
+    i14 = summary["I_14_2"]
+    assert t2_map["$I_{14,2}$"] == [
+        i14["k"], i14["target"], i14["total_subsets_2_to_6"], 0,
+        i14["level2_f5_intervals"], i14["level6_singletons"],
+    ]
+
+    # 5. Parse Table 3 (tab:lean) declarations verbatim against AuditAxioms.lean
     audit_decls = re.findall(r"#print axioms SquarefreeVeronese\.([A-Za-z0-9_]+)", audit)
     m_t3 = re.search(r"\\label\{tab:lean\}(.*?)\\end\{tabular\}", tex, re.S)
     assert m_t3, "Table 3 (tab:lean) not found"
@@ -91,10 +96,10 @@ def main():
         m = re.match(r"^\s*\\texttt\{([^}]+)\}\s*&", line)
         if m:
             tex_decls.append(m.group(1).replace("\\_", "_"))
-    assert len(audit_decls) == 33
+    assert len(audit_decls) == 30
     assert tex_decls == audit_decls, f"Lean declaration list mismatch!\nTeX: {tex_decls}\nAudit: {audit_decls}"
 
-    # 7. Parse orbit_rules_14_2.tex verbatim against data/matching_14_2.json
+    # 6. Parse orbit_rules_14_2.tex verbatim against data/matching_14_2.json
     parsed_rules = {}
     for m in re.finditer(r"(\d+)\s*&\s*\$\\\{([\d,]+)\\\}\$\s*&\s*\$(\d+)\$", orbit_tex):
         idx = int(m.group(1))
@@ -105,7 +110,7 @@ def main():
     for i in range(52):
         assert parsed_rules[i + 1] == rules[i], f"Orbit rule {i+1} mismatch"
 
-    print(f"check_tex_parity PASS: Table 1 (7 rows), Table 2 (6 rows), Table 3 ({len(tex_decls)} Lean decls), Appendix A (52 orbit rules)")
+    print(f"check_tex_parity PASS: Table 1 (7 rows), Table 2 (7 rows), Table 3 ({len(tex_decls)} Lean decls), Appendix A (52 orbit rules)")
 
 
 if __name__ == "__main__":

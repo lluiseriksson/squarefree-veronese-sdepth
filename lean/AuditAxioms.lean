@@ -1,21 +1,18 @@
 import SquarefreeVeronese
 
-#print axioms SquarefreeVeronese.thm1_threshold_iff
 #print axioms SquarefreeVeronese.thm1_exact_n_succ
-#print axioms SquarefreeVeronese.thm1_monotone_level
+#print axioms SquarefreeVeronese.thm1_threshold_iff
+#print axioms SquarefreeVeronese.thm1_quad_equiv
+#print axioms SquarefreeVeronese.thm1_lower_bound_params
+#print axioms SquarefreeVeronese.thm1_dummy_m_identities
+#print axioms SquarefreeVeronese.thm1_dummy_range
+#print axioms SquarefreeVeronese.thm1_partial_dummy_gap_eq
+#print axioms SquarefreeVeronese.thm1_partial_top_and_admissible
 #print axioms SquarefreeVeronese.thm1_top_size_ge
 #print axioms SquarefreeVeronese.thm1_singleton_size_ge
-#print axioms SquarefreeVeronese.thm1_lower_bound_params
-#print axioms SquarefreeVeronese.thm1_quad_equiv
-#print axioms SquarefreeVeronese.thm1_gls_step_bound
-#print axioms SquarefreeVeronese.thm1_dummy_m_identities
-#print axioms SquarefreeVeronese.thm1_dummy_capacity
-#print axioms SquarefreeVeronese.thm1_dummy_range
 #print axioms SquarefreeVeronese.thm1_gap_size_l0
 #print axioms SquarefreeVeronese.thm1_binom_count_l0
-#print axioms SquarefreeVeronese.thm1_induction_step_ineq
-#print axioms SquarefreeVeronese.thm1_prefix_merge_ineq
-#print axioms SquarefreeVeronese.thm1_strict_prefix_prevents_end
+#print axioms SquarefreeVeronese.thm1_suffix_contradiction
 #print axioms SquarefreeVeronese.thm1_weakens_gls
 #print axioms SquarefreeVeronese.thm1_c5_analytic_bound
 #print axioms SquarefreeVeronese.thm1_c6_analytic_bound
@@ -29,7 +26,7 @@ import SquarefreeVeronese
 #print axioms SquarefreeVeronese.i14_2_level_counts
 #print axioms SquarefreeVeronese.i19_3_level_counts
 #print axioms SquarefreeVeronese.i24_4_level_counts
-#print axioms SquarefreeVeronese.cor3_exact_values
+#print axioms SquarefreeVeronese.cor4_exact_values
 #print axioms SquarefreeVeronese.binom_c5_identities
 #print axioms SquarefreeVeronese.I_5_2_f2_partition_valid
 #print axioms SquarefreeVeronese.I_8_2_f3_partition_valid

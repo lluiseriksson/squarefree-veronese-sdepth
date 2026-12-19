@@ -16,11 +16,11 @@
   urlcolor=blue
 }
 
+\newtheorem{conjecture}{Conjecture}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -28,6 +28,7 @@
 
 \newcommand{\sdepth}{\operatorname{sdepth}}
 \newcommand{\hdepth}{\operatorname{hdepth}}
+\newcommand{\Ann}{\operatorname{Ann}}
 \newcommand{\blocks}{\operatorname{blocks}}
 \newcommand{\gaps}{\operatorname{gaps}}
 \newcommand{\scrB}{\mathcal{B}}
@@ -36,7 +37,7 @@
 \newcommand{\scrP}{\mathcal{P}}
 
 \title{Exact Stanley Depth of Squarefree Veronese Ideals:\\
-Complete Resolution of the $c=5$ Case and Doubled Quadratic Threshold}
+Complete Resolution of the $c=5$ Case and Strengthened Quadratic Threshold}
 \author{Lluis Eriksson}
 \date{December 19, 2026}
 
@@ -48,24 +49,24 @@ Let $K$ be a field, $S = K[x_1,\dots,x_n]$, and $I_{n,d} \subset S$ be the squar
 \[
 \sdepth(I_{n,d}) = d + \left\lfloor \frac{n-d}{d+1} \right\rfloor
 \]
-for all $1 \le d \le n$. Keller, Shen, Streib, and Young proved this formula for $1 \le d \le n < 5d+4$ and established $\sdepth(I_{n,d}) \ge d+3$ for $n \ge 5d+4$. Ge, Lin, and Shen (2012) extended the exact range along $n = (d+1)k+d$ to $d \ge k^2 - k - 1$ (equivalently $k \le \lfloor (1+\sqrt{5+4d})/2 \rfloor$) and proved a general lower bound $\sdepth(I_{n,d}) \ge \lfloor (d+\sqrt{d^2+4(n+1)})/2 \rfloor$.
+for all integers $1 \le d \le n$. Keller, Shen, Streib, and Young proved this formula for $1 \le d \le n < 5d+4$ and established $\sdepth(I_{n,d}) \ge d+3$ for all $n \ge 5d+4$. Ge, Lin, and Shen (2012) introduced the higher circular representation and proved the conjectured equality along the exact ray $n = (d+1)k+d$ whenever $d \ge k^2 - k - 1$ (for $k \ge 4$), leaving $d \in \{2,\dots,10\}$ open at $c=5$ ($k=4$, $n = 5d+4$).
 
-We obtain two main results. First, by omitting the empty level $l=1$ in the higher circular representation cascade and using a single constant integer density $\eta = s+1$ across levels $2 \le l \le s+1$, we prove purely analytically that for all integers $d \ge 1$ and $k \ge 3$ with $n = (d+1)k+d$,
+We establish two main results. First, by omitting the already-covered level $l=1$, keeping a single constant integer density $\eta = s+1$ across levels $2 \le l \le s+1$, and allowing partial absorption of dummy elements, we prove purely analytically that for all integers $d \ge 1$ and $k \ge 3$ with $n = (d+1)k+d$,
 \[
-\min\!\left(d+k,\; \left\lfloor \frac{d+1+\sqrt{(d+1)^2+4(n+1)}}{2} \right\rfloor\right) \le \sdepth(I_{n,d}) \le d+k.
+\min\!\left(d+k,\; \left\lfloor \frac{d+2+\sqrt{d^2+4(n-1)}}{2} \right\rfloor\right) \le \sdepth(I_{n,d}) \le d+k.
 \]
-In particular, $\sdepth(I_{n,d}) = d+k$ holds for every $d \ge \lfloor (k^2-2k)/2 \rfloor$ (equivalently $k \le \lfloor 1+\sqrt{2d+2} \rfloor$), saving $\lfloor (k^2-1)/2 \rfloor$ dimensions over Ge, Lin, and Shen (2012) for every $k \ge 4$. Second, combining this analytical theorem for $d \ge 4$ with the known $d=1$ result of Bir\'o, Howard, Keller, Trotter, and Young (2010), exact finite interval-partition certificates for $I_{14,2}$ (52 $\mathbb{Z}_{14}$-orbit matching rules expanding to 728 intervals, covering all 6{,}461 subsets of sizes 2 to 6) and $I_{19,3}$ (11{,}628 matching rules, covering all 93{,}993 subsets of sizes 3 to 7), and double induction, we resolve the entire $c=5$ barrier unconditionally: for all $1 \le d \le n < 6d+5$,
+In particular, $\sdepth(I_{n,d}) = d+k$ holds whenever $d \ge \binom{k-1}{2}$ (equivalently $k \le \lfloor (3+\sqrt{8d+1})/2 \rfloor$), improving on the sufficient threshold $d_{\mathrm{GLS}}(k) = k^2 - k - 1$ of Ge, Lin, and Shen (2012) by exactly $\binom{k+1}{2} - 2 = (k^2+k-4)/2$ dimensions for every $k \ge 4$. Second, combining this analytical bound (which now resolves $I_{19,3}$ and all $I_{5d+4,d}$ for $d \ge 3$ without any matching certificate) with the known $d=1$ result of Bir\'o, Howard, Keller, Trotter, and Young (2010), a single finite matching certificate for $I_{14,2}$ (52 $\mathbb{Z}_{14}$-orbit rules expanding to 728 intervals), and self-contained double induction, we resolve the entire $c=5$ barrier unconditionally: for all integers $1 \le d \le n < 6d+5$,
 \[
 \sdepth(I_{n,d}) = d + \left\lfloor \frac{n-d}{d+1} \right\rfloor,
 \]
-and for all $d \ge 1$ and $n \ge 6d+5$,
+and for all integers $d \ge 1$ and $n \ge 6d+5$,
 \[
 d+4 \le \sdepth(I_{n,d}) \le d + \left\lfloor \frac{n-d}{d+1} \right\rfloor.
 \]
-In particular, $\sdepth(I_{14,2}) = \sdepth(I_{15,2}) = \sdepth(I_{16,2}) = 6$, answering the smallest open case highlighted by Chen (2014), and $\sdepth(I_{19,3}) = \dots = \sdepth(I_{22,3}) = 7$.
+In particular, $\sdepth(I_{14,2}) = \sdepth(I_{15,2}) = \sdepth(I_{16,2}) = 6$ (answering the smallest open case singled out by Chen, 2014) and $\sdepth(I_{19,3}) = \dots = \sdepth(I_{22,3}) = 7$ purely analytically.
 
 \medskip
-\noindent\textbf{Verification note.} Theorem~\ref{thm:main1}, Corollary~\ref{cor:doubled}, and all cases of Theorem~\ref{thm:main2} with $d=1$ (citing \cite{BHKTY}) or $d \ge 4$ (plus the double induction) are proved purely analytically. Cases $d=2$ ($I_{14,2}$) and $d=3$ ($I_{19,3}$) of Theorem~\ref{thm:main2} rely on exact finite matching certificates verified exhaustively without floating-point arithmetic by \texttt{scripts/verify\_zero\_float.py} (AST check $(0,0,0,0)$), \texttt{scripts/hp\_check.py}, and \texttt{pytest -W error tests/}. The 52 orbit rules for $I_{14,2}$ are reproduced verbatim in Appendix~\ref{app:certs}. In addition, 33 algebraic, induction, counting, and small-case theorems (including exact kernel checks of $I_{5,2}$ and $I_{8,2}$, but not the full finite partitions of $I_{14,2}$ or $I_{19,3}$) are formalized in pure-\texttt{Init} Lean~4.36.0 with axioms contained in $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+\noindent\textbf{Verification note.} Theorem~\ref{thm:main1}, Corollary~\ref{cor:doubled}, and all parts of Theorem~\ref{thm:main2} with $d=1$ (citing \cite{BHKTY}), $d=3$ ($n \ge 19$, using the analytical anchor $I_{17,2}$), or $d \ge 4$ ($n \ge 5d+4$) are proved purely analytically. Only the three cases $(d,n) \in \{(2,14),(2,15),(2,16)\}$ of Theorem~\ref{thm:main2} depend on the single finite certificate for $I_{14,2}$: 52 $\mathbb{Z}_{14}$-orbit rules printed verbatim in Table~\ref{tab:orbit-rules} together with a hand-checkable template argument in Appendix~\ref{app:certs}. Separately, \texttt{scripts/\allowbreak verify\_zero\_float.py} performs exact integer verification (syntactic AST scan $(0,0,0,0)$ of that script), \texttt{scripts/\allowbreak hp\_check.py} performs 50-digit floating-point \texttt{mpmath} numerical consistency checks, and \texttt{pytest -W error tests/} runs 10 regression tests. In addition, 30 arithmetic, induction, counting, and small kernel-checked declarations (summarized in Table~\ref{tab:lean}; not the full block-structure theory, main Stanley-depth theorems, or the $I_{14,2}$ partition) are formalized in pure-\texttt{Init} Lean~4.36.0 with axioms contained in $\{\texttt{propext},\allowbreak \texttt{Classical.choice},\allowbreak \texttt{Quot.sound}\}$.
 \end{abstract}
 
 \section{Introduction}
@@ -74,13 +75,13 @@ Let $K$ be a field and $S = K[x_1,\dots,x_n]$ be the polynomial ring in $n$ vari
 \[
 \mathcal{D} : M = \bigoplus_{i=1}^r m_i K[Z_i],
 \]
-where each $m_i \in M$ is homogeneous and $Z_i \subseteq \{x_1,\dots,x_n\}$. The \emph{Stanley depth} of $\mathcal{D}$ is $\sdepth(\mathcal{D}) = \min_i |Z_i|$, and the Stanley depth of $M$ is $\sdepth(M) = \max_{\mathcal{D}} \sdepth(\mathcal{D})$.
+where each $m_i \in M$ is nonzero and homogeneous, $Z_i \subseteq \{x_1,\dots,x_n\}$, and each Stanley space $m_i K[Z_i]$ is free as a $K[Z_i]$-module (equivalently, $\Ann_S(m_i) \cap K[Z_i] = 0$). The \emph{Stanley depth} of $\mathcal{D}$ is $\sdepth(\mathcal{D}) = \min_i |Z_i|$, and the Stanley depth of $M$ is $\sdepth(M) = \max_{\mathcal{D}} \sdepth(\mathcal{D})$.
 
-For positive integers $1 \le d \le n$, the \emph{squarefree Veronese ideal} $I_{n,d} \subset S$ is generated by all squarefree monomials of degree $d$. Using the poset-partition characterization of Herzog, Vl\u{a}doiu, and Zheng \cite{HVZ}, the computation of $\sdepth(I_{n,d})$ reduces to partitioning the subposet
+For integers $1 \le d \le n$, the \emph{squarefree Veronese ideal} $I_{n,d} \subset S$ is generated by all squarefree monomials of degree $d$. Using the poset-partition characterization of Herzog, Vl\u{a}doiu, and Zheng \cite{HVZ}, the computation of $\sdepth(I_{n,d})$ reduces to partitioning the subposet
 \[
 P_{I_{n,d}} = \{ C \subseteq [n] : |C| \ge d \}
 \]
-of the Boolean lattice $2^{[n]}$ into disjoint intervals $[A, B] = \{ C \subseteq [n] : A \subseteq C \subseteq B \}$ so as to maximize $\min |B|$. Here $[n] = \{1,\dots,n\}$ (in scripts and certificates we index the same $n$ elements by $\{0,\dots,n-1\}$).
+of the Boolean lattice $2^{[n]}$ into pairwise disjoint intervals $[A, B] = \{ C \subseteq [n] : A \subseteq C \subseteq B \}$ so as to maximize $\min |B|$. Here $[n] = \{1,\dots,n\}$; in Appendix~\ref{app:certs}, scripts, and certificates, we index the same $n$ elements by $\{0,\dots,n-1\}$.
 
 Cimpoea\c{s} \cite{Cim09} and Keller, Shen, Streib, and Young \cite{KSSY} formulated the following conjecture.
 
@@ -91,60 +92,60 @@ For all integers $1 \le d \le n$,
 \]
 \end{conjecture}
 
-When $d=1$, $I_{n,1} = (x_1,\dots,x_n)$ is the graded maximal ideal, and Bir\'o, Howard, Keller, Trotter, and Young \cite{BHKTY} proved $\sdepth(I_{n,1}) = \lceil n/2 \rceil = 1 + \lfloor (n-1)/2 \rfloor$ for all $n \ge 1$. For general $d \ge 1$, the upper bound $\sdepth(I_{n,d}) \le d + \lfloor (n-d)/(d+1) \rfloor$ holds by double counting the $(d+1)$-subsets covered by level-$d$ intervals \cite{Cim09,KSSY}. Writing $n = (d+1)k + d$ (corresponding to the parameter $c = k+1$ of \cite{KSSY}), Keller, Shen, Streib, and Young \cite{KSSY} proved Conjecture~\ref{conj:sfv} for $k \le 3$ (i.e.\ $1 \le d \le n < 5d+4$) and obtained the lower bound $\sdepth(I_{n,d}) \ge d+3$ for all $n \ge 5d+4$. Ge, Lin, and Shen \cite{GLS} introduced the higher circular representation and proved Conjecture~\ref{conj:sfv} whenever $k \le \lfloor (1+\sqrt{5+4d})/2 \rfloor$ (equivalently $d \ge k^2 - k - 1$ for $k \ge 4$), leaving the cases $d \in \{2,\dots,10\}$ open at $c=5$ ($k=4$, $n = 5d+4$). In particular, Chen \cite{Chen14} explicitly singled out $I_{14,2}$ as the smallest open case of Conjecture~\ref{conj:sfv}.
+When $d=1$, $I_{n,1} = (x_1,\dots,x_n)$ is the graded maximal ideal, and Bir\'o, Howard, Keller, Trotter, and Young \cite{BHKTY} proved $\sdepth(I_{n,1}) = \lceil n/2 \rceil = 1 + \lfloor (n-1)/2 \rfloor$ for all $n \ge 1$. For general $1 \le d \le n$, the upper bound $\sdepth(I_{n,d}) \le d + \lfloor (n-d)/(d+1) \rfloor$ holds by double counting the $(d+1)$-subsets covered by level-$d$ intervals \cite{Cim09,KSSY}. Writing $q := \lfloor (n-d)/(d+1) \rfloor$ (so that $n = (d+1)k+d$ is the exact-ray case where $q = k$ and the remainder vanishes), Keller, Shen, Streib, and Young \cite{KSSY} proved Conjecture~\ref{conj:sfv} for $q \le 3$ (equivalently $1 \le d \le n < 5d+4$, corresponding to $c \le 4$ in \cite{KSSY}) and established the lower bound $\sdepth(I_{n,d}) \ge d+3$ for all $n \ge 5d+4$. Ge, Lin, and Shen \cite{GLS} introduced the higher circular representation and proved Conjecture~\ref{conj:sfv} along the exact ray $n = (d+1)k+d$ whenever $d \ge k^2 - k - 1$ (for $k \ge 4$), leaving $d \in \{2,\dots,10\}$ open at $c=5$ ($k=4$, $n = 5d+4$). In particular, Chen \cite{Chen14} explicitly singled out $I_{14,2}$ as the smallest open case of Conjecture~\ref{conj:sfv}.
 
 \subsection{Main Results}
 
-Our first theorem improves the analytical threshold of Ge, Lin, and Shen \cite{GLS} by roughly a factor of two along the exact ray $n = (d+1)k+d$.
+Our first theorem improves the sufficient quadratic threshold of Ge, Lin, and Shen \cite{GLS} along the exact ray $n = (d+1)k+d$, halving the leading coefficient of the degree threshold (equivalently increasing the admissible $k$ at fixed $d$ by an asymptotic factor of $\sqrt{2}$).
 
 \begin{theorem}[Unified Lower Bound, Analytical]\label{thm:main1}
 Let $d \ge 1$ and $k \ge 3$ be integers, and set $n = (d+1)k+d$. Then
 \[
-\min\!\left(d+k,\; \left\lfloor \frac{d+1+\sqrt{(d+1)^2+4(n+1)}}{2} \right\rfloor\right)
+\min\!\left(d+k,\; \left\lfloor \frac{d+2+\sqrt{d^2+4(n-1)}}{2} \right\rfloor\right)
 \le \sdepth(I_{n,d}) \le d+k.
 \]
 \end{theorem}
 
-\begin{corollary}[Doubled Exact Quadratic Range, Analytical]\label{cor:doubled}
+\begin{corollary}[Sufficient Quadratic Threshold, Analytical]\label{cor:doubled}
 Let $k \ge 3$ and $d \ge 1$ be integers satisfying
 \[
-(k-1)(d+k) \le (d+1)(k+1) \quad \Longleftrightarrow \quad k^2 - 2k - 1 \le 2d,
+(d+k) + (k-2)(d+k-1) \le (d+1)k+d \quad \Longleftrightarrow \quad (k-1)(k-2) \le 2d,
 \]
-equivalently $d \ge \lfloor (k^2-2k)/2 \rfloor$ (for $k \ge 4$) or $k \le \lfloor 1+\sqrt{2d+2} \rfloor$. Setting $n = (d+1)k+d$, we have
+equivalently $d \ge \binom{k-1}{2}$ or $k \le \lfloor (3+\sqrt{8d+1})/2 \rfloor$. Setting $n = (d+1)k+d$, we have
 \[
 \sdepth(I_{n,d}) = d + k = d + \left\lfloor \frac{n-d}{d+1} \right\rfloor.
 \]
-For every $k \ge 4$, the minimum dimension $d_{\mathrm{ours}}(k) = \lfloor (k^2-2k)/2 \rfloor$ improves on the Ge, Lin, and Shen \cite{GLS} threshold $d_{\mathrm{GLS}}(k) = k^2-k-1$ by exactly
+For every $k \ge 4$, this sufficient degree threshold $d_{\mathrm{ours}}(k) = \binom{k-1}{2}$ improves on the Ge, Lin, and Shen \cite{GLS} threshold $d_{\mathrm{GLS}}(k) = k^2-k-1$ by exactly
 \[
-d_{\mathrm{GLS}}(k) - d_{\mathrm{ours}}(k) = \left\lfloor \frac{k^2-1}{2} \right\rfloor.
+d_{\mathrm{GLS}}(k) - d_{\mathrm{ours}}(k) = \binom{k+1}{2} - 2 = \frac{k^2+k-4}{2}.
 \]
 \end{corollary}
 
-In particular, for $c=5$ ($k=4$), Corollary~\ref{cor:doubled} establishes $\sdepth(I_{5d+4,d}) = d+4$ purely analytically for every $d \ge 4$ (compared with $d \ge 11$ in \cite{GLS}). Table~\ref{tab:thresholds} compares the exact thresholds for $4 \le k \le 10$.
+In particular, for $c=5$ ($k=4$), Corollary~\ref{cor:doubled} proves $\sdepth(I_{5d+4,d}) = d+4$ purely analytically for every $d \ge 3$ (including $I_{19,3}$, compared with $d \ge 11$ in \cite{GLS}). Table~\ref{tab:thresholds} compares the sufficient thresholds for $4 \le k \le 10$.
 
 \begin{table}[ht]
 \centering
-\caption{Minimum degree $d$ required at $n = (d+1)k+d$ to prove $\sdepth(I_{n,d}) = d+k$ purely analytically: Ge, Lin, and Shen \cite{GLS} ($d_{\mathrm{GLS}} = k^2-k-1$) versus Corollary~\ref{cor:doubled} ($d_{\mathrm{ours}} = \lfloor (k^2-2k)/2 \rfloor$).}
+\caption{Sufficient degree threshold $d$ at $n = (d+1)k+d$ for proving $\sdepth(I_{n,d}) = d+k$ via the respective constructions: Ge, Lin, and Shen \cite{GLS} ($d_{\mathrm{GLS}} = k^2-k-1$) versus Corollary~\ref{cor:doubled} ($d_{\mathrm{ours}} = \binom{k-1}{2}$).}
 \label{tab:thresholds}
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
 $k$ & $c=k+1$ & $d_{\mathrm{GLS}}$ & $d_{\mathrm{ours}}$ & Saved & $n_{\mathrm{GLS}}$ & $n_{\mathrm{ours}}$ \\
 \midrule
-4 & 5 & 11 & 4 & 7 & 59 & 24 \\
-5 & 6 & 19 & 7 & 12 & 119 & 47 \\
-6 & 7 & 29 & 12 & 17 & 209 & 90 \\
-7 & 8 & 41 & 17 & 24 & 335 & 143 \\
-8 & 9 & 55 & 24 & 31 & 503 & 224 \\
-9 & 10 & 71 & 31 & 40 & 719 & 319 \\
-10 & 11 & 89 & 40 & 49 & 989 & 450 \\
+4 & 5 & 11 & 3 & 8 & 59 & 19 \\
+5 & 6 & 19 & 6 & 13 & 119 & 41 \\
+6 & 7 & 29 & 10 & 19 & 209 & 76 \\
+7 & 8 & 41 & 15 & 26 & 335 & 127 \\
+8 & 9 & 55 & 21 & 34 & 503 & 197 \\
+9 & 10 & 71 & 28 & 43 & 719 & 289 \\
+10 & 11 & 89 & 36 & 53 & 989 & 406 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Combining Corollary~\ref{cor:doubled} for $k=4, d \ge 4$ with \cite{BHKTY} ($d=1$) and exact finite matching certificates for $I_{14,2}$ ($d=2$) and $I_{19,3}$ ($d=3$) yields the complete resolution of the $c=5$ barrier.
+Combining Corollary~\ref{cor:doubled} for $k=4, d \ge 3$ with \cite{BHKTY} ($d=1$) and the single finite matching certificate for $I_{14,2}$ ($d=2$, printed verbatim in Table~\ref{tab:orbit-rules}) yields the complete resolution of the $c=5$ barrier.
 
 \begin{theorem}[Complete Resolution of $c=5$]\label{thm:main2}
-Let $d \ge 1$ and $n \ge d$ be positive integers.
+Let $d \ge 1$ and $n \ge d$ be integers.
 \begin{enumerate}
 \item[(a)] If $1 \le d \le n < 6d+5$, then
 \[
@@ -158,68 +159,80 @@ d+4 \le \sdepth(I_{n,d}) \le d + \left\lfloor \frac{n-d}{d+1} \right\rfloor.
 \end{theorem}
 
 \begin{corollary}\label{cor:chen}
-We have $\sdepth(I_{14,2}) = \sdepth(I_{15,2}) = \sdepth(I_{16,2}) = 6$ (resolving the $I_{14,2}$ case noted in \cite{Chen14}), and $\sdepth(I_{19,3}) = \sdepth(I_{20,3}) = \sdepth(I_{21,3}) = \sdepth(I_{22,3}) = 7$. Consequently, $\sdepth(I_{n,d}) = \hdepth(I_{n,d})$ for all $1 \le d \le n < 6d+5$.
+We have $\sdepth(I_{14,2}) = \sdepth(I_{15,2}) = \sdepth(I_{16,2}) = 6$ (resolving the $I_{14,2}$ case noted in \cite{Chen14}), and $\sdepth(I_{19,3}) = \sdepth(I_{20,3}) = \sdepth(I_{21,3}) = \sdepth(I_{22,3}) = 7$ (purely analytically). Consequently, $\sdepth(I_{n,d}) = \hdepth(I_{n,d})$ for all integers $1 \le d \le n < 6d+5$.
 \end{corollary}
 
 \subsection{Methodology and Verification Scope}
 
-We separate the three verification layers explicitly:
+We separate the analytical, computational, and formal verification layers explicitly:
 \begin{itemize}
-\item \textbf{Analytical proofs.} Section~\ref{sec:prelim} gives self-contained proofs of the upper bound, double induction, block-structure properties, no-superset property, dummy-block absorption, and constant-density disjointness. Section~\ref{sec:proofs} proves Theorem~\ref{thm:main1}, Corollary~\ref{cor:doubled}, and the $d \ge 4$ and induction steps of Theorem~\ref{thm:main2} purely analytically.
-\item \textbf{Exact zero-float certificate verification.} The finite cases $I_{14,2}$ and $I_{19,3}$ in Theorem~\ref{thm:main2} are verified exhaustively by \texttt{scripts/\allowbreak verify\_zero\_float.py} (pure integer arithmetic, AST count $(0,0,0,0)$ for float constants, float calls, float imports, and true divisions), \texttt{scripts/\allowbreak hp\_check.py} (50-digit \texttt{mpmath} checks of quadratic roots, asymptotic ratio $\sqrt{2}$, binomial ratios, and $\hdepth$ alternating sums), and \texttt{pytest -W error tests/} (9 passing tests). The boundary case $I_{24,4}$ of Corollary~\ref{cor:doubled} is additionally cross-checked exhaustively across all 1{,}269{,}301 subsets of sizes 4 to 8.
-\item \textbf{Lean~4.36.0 formalization.} The pure-\texttt{Init} module \texttt{lean/\allowbreak SquarefreeVeronese.lean} (compiled with \texttt{autoImplicit=false} and \texttt{warningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, and checked via \texttt{lake env leanchecker --fresh SquarefreeVeronese}) formalizes 33 declarations summarized verbatim in Table~\ref{tab:lean}. All 33 declarations use only axioms within $\{\texttt{propext},\allowbreak \texttt{Classical.choice},\allowbreak \texttt{Quot.sound}\}$. It does not formalize the full finite partitions of $I_{14,2}$, $I_{19,3}$, or $I_{24,4}$.
+\item \textbf{Analytical proofs.} Section~\ref{sec:prelim} gives self-contained proofs of the upper bound, double induction (without invoking \cite{BHKTY}), block-structure existence, uniqueness, and disjointness, the no-superset property, partial dummy absorption, and constant-density cross-level disjointness. Section~\ref{sec:proofs} proves Theorem~\ref{thm:main1}, Corollary~\ref{cor:doubled}, and all parts of Theorem~\ref{thm:main2} with $d=1$ (citing \cite{BHKTY}), $d=3$ ($n \ge 19$), and $d \ge 4$ ($n \ge 5d+4$) purely analytically.
+\item \textbf{Finite certificate for $I_{14,2}$.} Only the cases $(d,n) \in \{(2,14),(2,15),(2,16)\}$ of Theorem~\ref{thm:main2} use the 52 $\mathbb{Z}_{14}$-orbit matching rules for $I_{14,2}$ (Table~\ref{tab:orbit-rules}, stored in \texttt{data/\allowbreak matching\_14\_2.json}). Appendix~\ref{app:certs} also provides a hand-checkable template argument verifying membership in $U_5$ and $U_6$.
+\item \textbf{Exact integer verification.} The script \texttt{scripts/\allowbreak verify\_zero\_float.py} verifies all subsets in every interval (including tops strictly above the target depth) for $I_{8,2}$, $I_{11,2}$, $I_{15,3}$, $I_{14,2}$, $I_{17,2}$, $I_{19,3}$, and $I_{24,4}$, plus exact integer threshold identities. A syntactic AST scan of that script returns $(0,0,0,0)$ for float constants, \texttt{float()} calls, common floating-point imports, and true divisions (\texttt{/}); this syntactic scan applies only to that script and does not certify CPython internals or prove algorithmic correctness.
+\item \textbf{Numerical consistency and regression tests.} Separately, \texttt{scripts/\allowbreak hp\_check.py} performs 50-digit floating-point \texttt{mpmath} checks of quadratic roots, the asymptotic factor $\sqrt{2}$, binomial ratios, and Hilbert-depth alternating sums; \texttt{pytest -W error tests/} executes 10 regression tests.
+\item \textbf{Lean~4.36.0 formalization.} The pure-\texttt{Init} module \texttt{lean/\allowbreak SquarefreeVeronese.lean} (compiled with \texttt{autoImplicit=false} and \texttt{warningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, and checked via \texttt{lake env leanchecker --fresh SquarefreeVeronese}) formalizes 30 declarations summarized in Table~\ref{tab:lean}, using only axioms within $\{\texttt{propext},\allowbreak \texttt{Classical.choice},\allowbreak \texttt{Quot.sound}\}$. It does not formalize the circular block-structure theory, the no-superset lemma, partial-absorption disjointness, Theorem~\ref{thm:main1} or Theorem~\ref{thm:main2} as statements about Stanley depth, or the finite partition of $I_{14,2}$.
 \end{itemize}
 
 \section{Preliminaries and Block-Structure Lemmas}\label{sec:prelim}
 
-Throughout, we identify $[n] = \{1,\dots,n\}$ with vertices arranged clockwise around a circle. For $i, j \in [n]$, $[i,j]$ denotes the clockwise contiguous block starting at $i$ and ending at $j$.
+Throughout, we identify $[n] = \{1,\dots,n\}$ with vertices arranged clockwise around a circle (with arithmetic modulo $n$). For a strict linear sub-arc of the circle starting at $u$ and ending at $v$, $[u,v]$ denotes the clockwise contiguous sequence from $u$ to $v$; whenever we write an empty sub-arc in a linear traversal (such as the prefix preceding the first vertex or the suffix following the last vertex), it denotes $\emptyset$ rather than the full circle.
 
 \begin{lemma}[Upper Bound, {\cite{Cim09,KSSY}}]\label{lem:upper}
 For all integers $1 \le d \le n$, $\sdepth(I_{n,d}) \le d + \lfloor (n-d)/(d+1) \rfloor$.
 \end{lemma}
 
 \begin{proof}
-Let $\scrP$ be a partition of $P_{I_{n,d}}$ into disjoint intervals $[A_i, B_i]$ with $\min_i |B_i| = r := \sdepth(I_{n,d}) \ge d$. Each $d$-subset $A$ is the left endpoint of a unique interval $[A, B_A] \in \scrP$, which contains exactly $|B_A| - d \ge r - d$ subsets of cardinality $d+1$. By disjointness, $\binom{n}{d}(r-d) \le \binom{n}{d+1}$, so $r \le d + (n-d)/(d+1)$. Since $r \in \mathbb{Z}$, the claim follows.
+Let $\scrP$ be a partition of $P_{I_{n,d}}$ into pairwise disjoint intervals $[A_i, B_i]$ with $\min_i |B_i| = r := \sdepth(I_{n,d}) \ge d$. Each $d$-subset $A$ is the left endpoint of a unique interval $[A, B_A] \in \scrP$, which contains exactly $|B_A| - d \ge r - d$ subsets of cardinality $d+1$. By disjointness, $\binom{n}{d}(r-d) \le \binom{n}{d+1}$, so $r \le d + (n-d)/(d+1)$. Since $r \in \mathbb{Z}$, the claim follows.
 \end{proof}
 
 \begin{lemma}[Double Induction, {\cite[Lemma~2.5]{KSSY}, \cite[Lemma~5.1]{GLS}}]\label{lem:induction}
-Let $k \ge 1$ be fixed. Suppose $\sdepth(I_{(d+1)k+d,d}) \ge d+k$ for every integer $d \ge 1$. Then $\sdepth(I_{n,d}) \ge d+k$ for all integers $d \ge 1$ and $n \ge (d+1)k+d$. In particular, $\sdepth(I_{n,d}) = d+k$ for all $(d+1)k+d \le n \le (d+1)k+2d$.
+Let $k \ge 1$ be an integer. Suppose $\sdepth(I_{(d+1)k+d,d}) \ge d+k$ for every integer $d \ge 1$. Then $\sdepth(I_{n,d}) \ge d+k$ for all integers $d \ge 1$ and $n \ge (d+1)k+d$. In particular, $\sdepth(I_{n,d}) = d+k$ for all integers $(d+1)k+d \le n \le (d+1)k+2d$.
 \end{lemma}
 
 \begin{proof}
-First note the one-step recursion: if $\sdepth(I_{n,d}) \ge a$ and $\sdepth(I_{n,d+1}) \ge a+1$ with partitions $\scrP_1$ of $P_{I_{n,d}}$ and $\scrP_2$ of $P_{I_{n,d+1}}$, then
+First observe the one-step recursion: if $d, n, a \ge 1$ are integers with partitions $\scrP_1$ of $P_{I_{n,d}}$ (minimum top at least $a$) and $\scrP_2$ of $P_{I_{n,d+1}}$ (minimum top at least $a+1$), then
 \[
 \scrP = \{ [C \cup \{n+1\}, D \cup \{n+1\}] : [C,D] \in \scrP_1 \} \cup \scrP_2
 \]
-partitions $P_{I_{n+1,d+1}}$ into intervals with top cardinalities at least $a+1$, so $\sdepth(I_{n+1,d+1}) \ge a+1$.
+partitions $P_{I_{n+1,d+1}}$ into pairwise disjoint intervals with top cardinalities at least $a+1$, giving $\sdepth(I_{n+1,d+1}) \ge a+1$. Similarly, for $d=1$, if $\scrP_0$ partitions $P_{I_{n,1}}$ with minimum top at least $a$, then $\scrP_0 \cup \{[\{n+1\}, [n+1]]\}$ partitions $P_{I_{n+1,1}}$ with minimum top at least $\min(a, n+1) = a$ (since $a \le n$), giving $\sdepth(I_{n+1,1}) \ge \sdepth(I_{n,1})$.
 
-We now induct on $d \ge 1$. For $d=1$ and $n \ge 2k+1$, \cite{BHKTY} yields $\sdepth(I_{n,1}) \ge \lceil n/2 \rceil \ge \lceil (2k+1)/2 \rceil = 1+k$. Assume the claim holds for $d \ge 1$, and consider $d+1$. We induct on $m := n - ((d+2)k + d + 1) \ge 0$. The base case $m=0$ holds by hypothesis. For the step from $m$ to $m+1$, let $n_0 = (d+2)k + d + 1 + m$. Since $n_0 \ge (d+1)k + d$, the outer induction hypothesis gives $\sdepth(I_{n_0,d}) \ge d+k$, and the inner induction hypothesis gives $\sdepth(I_{n_0,d+1}) \ge d+1+k$. The one-step recursion yields $\sdepth(I_{n_0+1,d+1}) \ge d+1+k$. Finally, for $(d+1)k+d \le n \le (d+1)k+2d$, we have $\lfloor (n-d)/(d+1) \rfloor = k$, so Lemma~\ref{lem:upper} forces equality.
+We now induct on $d \ge 1$. For $d=1$, the hypothesis gives $\sdepth(I_{2k+1,1}) \ge 1+k$, and the monotonicity $\sdepth(I_{n+1,1}) \ge \sdepth(I_{n,1})$ yields $\sdepth(I_{n,1}) \ge 1+k$ for all $n \ge 2k+1$. Assume the claim holds for $d \ge 1$, and consider $d+1$. We induct on $m := n - ((d+2)k + d + 1) \ge 0$. The base case $m=0$ holds by hypothesis. For the step from $m$ to $m+1$, let $n_0 = (d+2)k + d + 1 + m$. Since $n_0 - ((d+1)k+d) = k+1+m > 0$, the outer induction hypothesis gives $\sdepth(I_{n_0,d}) \ge d+k$, and the inner induction hypothesis gives $\sdepth(I_{n_0,d+1}) \ge d+1+k$. The one-step recursion yields $\sdepth(I_{n_0+1,d+1}) \ge d+1+k$. Finally, for $(d+1)k+d \le n \le (d+1)k+2d$, we have $k \le (n-d)/(d+1) < k+1$, so $\lfloor (n-d)/(d+1) \rfloor = k$, and Lemma~\ref{lem:upper} forces equality.
 \end{proof}
 
 \begin{definition}[Block Structure, {\cite{KSSY}}]\label{def:block}
-Let $A \subseteq [m]$ be nonempty and $\eta \in \mathbb{Z}_{\ge 1}$ satisfy $\eta |A| \le m - 1$. The \emph{block structure of $A$ with respect to $\eta$} on the circular representation of $[m]$ is a partition of $[m]$ into clockwise-consecutive blocks $B_1, G_1, B_2, G_2, \dots, B_p, G_p$ such that:
+Let $m, \eta \in \mathbb{Z}_{\ge 1}$ and let $A \subseteq [m]$ be nonempty with $\eta |A| \le m - 1$. A \emph{block structure of $A$ with respect to $\eta$} on the circular representation of $[m]$ is a cyclic decomposition of $[m]$ into clockwise-consecutive nonempty blocks $B_1, \dots, B_p$ alternating with possibly empty intervening gaps $G_1, \dots, G_p$ (so that $B_i$ and $B_{i+1}$ may be adjacent when $G_i = \emptyset$, e.g., $m=5, \eta=2, A=\{1,3\}$ has blocks $[1,2], [3,4]$ with empty gap between them and gap $\{5\}$ after $[3,4]$) such that:
 \begin{enumerate}
 \item[(i)] the clockwise-first element $b_i$ of each $B_i$ lies in $A$;
 \item[(ii)] $G_i \cap A = \emptyset$ for all $i \in [p]$;
 \item[(iii)] $|B_i| = \eta |A \cap B_i|$ for all $i \in [p]$;
-\item[(iv)] for every proper prefix $[b_i, y] \subsetneq B_i$, $|[b_i, y]| + 1 \le \eta |[b_i, y] \cap A|$.
+\item[(iv)] for every nonempty proper prefix $P$ of $B_i$, $|P| + 1 \le \eta |P \cap A|$.
 \end{enumerate}
 \end{definition}
 
-Note that for integer $\eta$, the general condition $\eta |A \cap B_i| - 1 < |B_i| \le \eta |A \cap B_i|$ of \cite{KSSY} simplifies to exact equality $|B_i| = \eta |A \cap B_i|$. Each $G_i$ is called a \emph{gap}; we write $\blocks_\eta(A) = \{B_1,\dots,B_p\}$, $\scrB_\eta(A) = \bigcup_i B_i$, $\gaps_\eta(A) = \{G_1,\dots,G_p\}$, $\scrG_\eta(A) = \bigcup_i G_i$, and $f_\eta(A) = A \cup \scrG_\eta(A)$. Clearly $|\scrG_\eta(A)| = m - \eta |A|$.
+For integer $\eta$, the condition $\eta |A \cap B_i| - 1 < |B_i| \le \eta |A \cap B_i|$ of \cite{KSSY} reduces to exact equality $|B_i| = \eta |A \cap B_i|$. Write $\blocks_\eta(A) = \{B_1,\dots,B_p\}$, $\scrB_\eta(A) = \bigcup_i B_i$, $\scrG_\eta(A) = \bigcup_i G_i$, and $f_\eta(A) = A \cup \scrG_\eta(A)$. Clearly $|\scrG_\eta(A)| = m - \eta |A| \ge 1$.
 
 \begin{lemma}[Existence, Uniqueness, and Disjointness, {\cite{KSSY}}]\label{lem:basic-block}
-For any nonempty $A \subseteq [m]$ and integer $\eta \ge 1$ with $\eta |A| \le m-1$, the block structure of $A$ with respect to $\eta$ exists and is unique. Moreover, if $A, A' \subseteq [m]$ are distinct sets of equal cardinality and $m - \eta |A| \le \eta - 1$, then $[A, f_\eta(A)] \cap [A', f_\eta(A')] = \emptyset$.
+Let $m, \eta \in \mathbb{Z}_{\ge 1}$. For every nonempty $A \subseteq [m]$ with $\eta |A| \le m-1$, a block structure of $A$ with respect to $\eta$ exists and is unique up to cyclic relabeling. Moreover, if $A, A' \subseteq [m]$ are distinct nonempty sets with $|A| = |A'|$ and $\eta |A| \le m - 1$ and $m - \eta |A| \le \eta - 1$, then $[A, f_\eta(A)] \cap [A', f_\eta(A')] = \emptyset$.
 \end{lemma}
 
 \begin{proof}
-Existence follows by assigning each $a \in A$ the clockwise block of length $\eta$ starting at $a$ and repeatedly merging strictly overlapping blocks (keeping length $\eta$ times the number of elements of $A$ contained in the merged block); since $\eta |A| \le m-1$, the process terminates with at least one gap element and satisfies (i) to (iv). For uniqueness, if two distinct block structures have overlapping distinct blocks $B_i$ and $B'_j$, then $b_i \neq b'_j$; assuming without loss of generality that $b_i$ precedes $b'_j$ clockwise, if $B'_j \setminus B_i \neq \emptyset$ then (iv) applied to $B_i \setminus B'_j \subsetneq B_i$ and $B_i \cap B'_j \subsetneq B'_j$ yields $|B_i| \le \eta |B_i \cap A| - 2$, contradicting (iii). Thus $B'_j \subseteq B_i \setminus \{b_i\}$. Letting $B'_t$ be the block of the second structure containing $b_i$, we have $B'_j \subseteq B_i \setminus B'_t \neq \emptyset$, so symmetrically $B_i \subset B'_t$, yielding $B'_j \subset B_i \subset B'_t$, a contradiction.
+Assign each vertex $u \in [m]$ the integer weight $w(u) := \eta \mathbf{1}_A(u) - 1$. For any subset $X \subseteq [m]$, write $W(X) := \sum_{u \in X} w(u) = \eta |X \cap A| - |X|$. Note that the total weight satisfies $W([m]) = \eta |A| - m \le -1 < 0$.
 
-For disjointness, suppose $A \cup A' \in [A, f_\eta(A)] \cap [A', f_\eta(A')]$. Then $A \subseteq A' \cup \scrG_\eta(A')$ and $A' \subseteq A \cup \scrG_\eta(A)$. Since $A \neq A'$ and $|A| = |A'|$, pick $x \in A' \setminus A$; then $x \in \scrG_\eta(A)$. Let $B_1, G_1, \dots, B_p, G_p$ be the block structure of $A$ with $x \in G_1$, and let $B'$ be the block of $A'$ containing $x$ with first element $b'_0 \in A'$. We prove by clockwise induction along $[x, x-1]$ that every $y \in [x, x-1]$ lies in $B'$, and if $y \in A$ then $y \in A'$. For $y = x$ this holds directly. For the step to $y \in [x+1, x-1]$, if $b'_0 \in [x+1, y-1]$ then since $B'$ is a clockwise arc from $b'_0$ containing $x$, it automatically contains $y$. Otherwise $b'_0 \notin [x+1, y-1]$. The arc $[x, y-1]$ contains at most $|\scrG_\eta(A)| \le \eta - 1$ gap elements of $A$, and its intersection with $\scrB_\eta(A)$ consists of complete blocks (with $|B_v| = \eta |B_v \cap A|$) plus possibly a proper prefix $P$ of a block (with $|P| \le \eta |P \cap A| - 1$). Thus $|[x, y-1]| \le (\eta - 1) + \eta |[x, y-1] \cap A|$. By the induction hypothesis and $x \in A' \setminus A$, $|[x, y-1] \cap A'| \ge 1 + |[x, y-1] \cap A|$, giving $|[x, y-1]| + 1 \le \eta |[x, y-1] \cap A'|$. If $b'_0 \neq x$, adding the proper-prefix inequality $|[b'_0, x-1]| + 1 \le \eta |[b'_0, x-1] \cap A'|$ gives $|[b'_0, y-1]| + 1 < \eta |[b'_0, y-1] \cap A'|$. By the induction hypothesis $y-1 \in B'$; by (iii), $B'$ cannot end at $y-1$, so $y \in B'$. If moreover $y \in A$, then $y \notin \scrG_\eta(A')$, so $y \in A'$. Thus $A \subseteq A'$, contradicting $A \neq A'$ and $|A| = |A'|$.
+Consider the cumulative weights $S(r) := W(\{1,\dots,r\})$ for $r = 1,\dots,m$, and let $j \in [m]$ be the first index attaining $\min_{1 \le r \le m} S(r)$. We claim that every nonempty clockwise arc $Q \subseteq [m]$ ending at $j$ has $W(Q) \le -1$. If $Q$ does not wrap past $m$ (so $Q = [u, j]$ with $1 \le u \le j$), then $W(Q) = S(j) - S(u-1) < 0$ (taking $S(0) := 0$: if $u = 1$, then $S(j) \le S(m) < 0$; if $u \ge 2$, then $S(u-1) > S(j)$ by choice of $j$ as the first global minimum). If $Q$ wraps past $m$ (so $Q = [u, m] \cup [1, j]$ with $j < u \le m$), then $W(Q) = W([m]) + S(j) - S(u-1) \le W([m]) < 0$ since $S(j) \le S(u-1)$.
+
+\emph{Existence.} Cut the circle immediately after $j$ and traverse the linear sequence $j+1, j+2, \dots, j$ clockwise. Record each uncovered vertex outside $A$ as a gap element. Whenever an uncovered vertex $u \in A$ is encountered, open a block at $u$ and close it at the first vertex $v$ in the remaining sequence where $W([u, v]) = 0$. Since the full remaining suffix $[u, j]$ satisfies $W([u, j]) < 0$, the starting vertex satisfies $W(\{u\}) = \eta - 1 \ge 0$, and advancing by one vertex decreases the running weight by at most $1$ (by $1$ at vertices outside $A$ and increases by $\eta - 1$ at vertices in $A$), the running weight must hit $0$ at some vertex $v$ at or before $j$ (at $v = u$ when $\eta = 1$). Every nonempty proper prefix $P$ of $[u,v]$ has $W(P) \ge 1$, i.e., $|P| + 1 \le \eta |P \cap A|$, and $W([u,v]) = 0$, i.e., $|[u,v]| = \eta |[u,v] \cap A|$. Grouping consecutive gap elements (possibly empty between adjacent blocks) gives a structure satisfying (i) to (iv).
+
+\emph{Uniqueness.} In any block structure of $A$ satisfying (i) to (iv), the vertex $j$ cannot lie in any block $B$: otherwise the nonempty prefix $P$ of $B$ ending at $j$ would satisfy $W(P) \ge 0$ by (iii) and (iv), contradicting $W(P) < 0$. Hence $j \in \scrG_\eta(A)$ in every admissible structure. Traversing linearly from $j+1$ to $j$, conditions (i) to (iv) force every vertex outside $A$ while no block is open to be a gap, force a block to open at the next vertex $u \in A$, and force that block to close at the first vertex $v$ where $W([u,v]) = 0$. Therefore the partition into blocks and gaps is unique up to cyclic relabeling.
+
+\emph{Disjointness.} Suppose $X \in [A, f_\eta(A)] \cap [A', f_\eta(A')]$ with $A \neq A'$ and $|A| = |A'|$. (If $\eta = 1$, then $m - |A| \le 0$ contradicts $\eta |A| \le m-1$, so automatically $\eta \ge 2$.) Then $A \subseteq X \subseteq A' \cup \scrG_\eta(A')$ and $A' \subseteq X \subseteq A \cup \scrG_\eta(A)$. Since $A \neq A'$ and $|A| = |A'|$, pick $x \in A' \setminus A$; then $x \in \scrG_\eta(A)$. Let $B' \in \blocks_\eta(A')$ be the unique block containing $x$, and let $J$ be the clockwise suffix of $B'$ starting at $x$ and ending at the clockwise-last element of $B'$. (Since $|\scrG_\eta(A')| \ge 1$, $J$ is a strict clockwise arc of length $1 \le |J| \le m-1$.) Subtracting the possibly empty proper prefix $B' \setminus J$ (which satisfies $|B' \setminus J| \le \eta |(B' \setminus J) \cap A'|$ by (iv)) from $|B'| = \eta |B' \cap A'|$ gives $|J| \ge \eta |J \cap A'|$. On the other hand, because $x \in \scrG_\eta(A)$, no block of $\blocks_\eta(A)$ starts before $x$ and enters $J$. Thus $J \cap \scrB_\eta(A)$ decomposes into complete blocks of $\blocks_\eta(A)$ (each satisfying $|B| = \eta |B \cap A|$) plus at most one proper prefix $P$ of a block at the end of $J$ (satisfying $|P| \le \eta |P \cap A| - 1$), while $|J \cap \scrG_\eta(A)| \le |\scrG_\eta(A)| = m - \eta |A| \le \eta - 1$. Hence
+\[
+|J| \le (\eta - 1) + \eta |J \cap A|.
+\]
+For every $y \in J \cap A$, since $y \in B' \subseteq \scrB_\eta(A')$ we have $y \notin \scrG_\eta(A')$, and $A \subseteq A' \cup \scrG_\eta(A')$ implies $y \in A'$. Thus $J \cap A \subseteq J \cap A'$. Moreover $x \in J \cap (A' \setminus A)$, so $|J \cap A| \le |J \cap A'| - 1$. Substituting yields $|J| \le \eta |J \cap A'| - 1$, contradicting $|J| \ge \eta |J \cap A'|$.
 \end{proof}
 
 \begin{lemma}[No-Superset Property, {\cite[Lemma~3.5]{KSSY}}]\label{lem:no-superset}
-Let $d \ge 1$, $k \ge 1$, and $n = (d+1)k + d$. Set $\scrI_{n,d,k+1} = \{ [A, f_{k+1}(A)] : A \in \binom{[n]}{d} \}$. Then:
+Let $d \ge 1$ and $k \ge 1$ be integers, and set $n = (d+1)k + d$ and $\scrI_{n,d,k+1} = \{ [A, f_{k+1}(A)] : A \in \binom{[n]}{d} \}$. Then:
 \begin{enumerate}
 \item[(a)] Every interval in $\scrI_{n,d,k+1}$ has top cardinality $d+k$, and the intervals are pairwise disjoint.
 \item[(b)] $\scrI_{n,d,k+1}$ covers every $d$-subset and every $(d+1)$-subset of $[n]$.
@@ -228,230 +241,238 @@ Let $d \ge 1$, $k \ge 1$, and $n = (d+1)k + d$. Set $\scrI_{n,d,k+1} = \{ [A, f_
 \end{lemma}
 
 \begin{proof}
-Since $(k+1)d = n - k \le n - 1$, Lemma~\ref{lem:basic-block} applies with $\eta = k+1$. Every $A \in \binom{[n]}{d}$ satisfies $|\scrG_{k+1}(A)| = n - (k+1)d = k$, so $|f_{k+1}(A)| = d+k$ and disjointness follows immediately from Lemma~\ref{lem:basic-block}. This gives (a). Each interval contains $k$ subsets of size $d+1$, so by pairwise disjointness $\scrI_{n,d,k+1}$ covers $k \binom{n}{d} = \frac{n-d}{d+1} \binom{n}{d} = \binom{n}{d+1}$ distinct subsets of size $d+1$, proving (b).
+Since $(k+1)d = n - k \le n - 1$, Lemma~\ref{lem:basic-block} applies with $\eta = k+1$. Every $A \in \binom{[n]}{d}$ satisfies $|\scrG_{k+1}(A)| = n - (k+1)d = k$, so $|f_{k+1}(A)| = d+k$ and disjointness follows from Lemma~\ref{lem:basic-block}, proving (a). Each interval contains $k$ subsets of size $d+1$, so by pairwise disjointness $\scrI_{n,d,k+1}$ covers $k \binom{n}{d} = \frac{n-d}{d+1} \binom{n}{d} = \binom{n}{d+1}$ distinct subsets of size $d+1$, proving (b).
 
-For (c), suppose for contradiction that some superset of $D$ lies in $[A, f_{k+1}(A)]$ for some $A \in \binom{[n]}{d}$. Then $D \subseteq f_{k+1}(A)$. Among all $A \in \binom{[n]}{d}$ with $D \subseteq f_{k+1}(A)$, choose $A$ minimizing $|A \setminus D|$. Since $D$ is not covered by $[A, f_{k+1}(A)]$, we have $A \not\subseteq D$, so pick $x_0 \in A \setminus D$.
+For (c), suppose for contradiction that some superset of $D$ lies in $[A, f_{k+1}(A)]$ for some $A \in \binom{[n]}{d}$. Then $D \subseteq f_{k+1}(A)$. Among all $A \in \binom{[n]}{d}$ with $D \subseteq f_{k+1}(A)$, choose $A$ minimizing $|A \setminus D|$. Since $D$ is not covered by $[A, f_{k+1}(A)]$, we have $A \not\subseteq D$, so pick $x_0 \in A \setminus D$. Note that $d+2 \le |D| \le |f_{k+1}(A)| - 1 = d+k-1$, hence $k \ge 3$.
 
-We first establish the single-element swap identity: let $A' \in \binom{[n]}{d}$, let $x \in A'$, and let $R = [b, z]$ be the maximal contiguous clockwise run of $\scrB_{k+1}(A')$ containing $x$ (so $R$ is a union of one or more adjacent blocks of $\blocks_{k+1}(A')$ with no gap elements between them, and both $b - 1$ and $z + 1$ lie in $\scrG_{k+1}(A')$; note that $b - 1 = z + 1$ is possible when $|\scrG_{k+1}(A')| = 1$). Set $x' = b - 1$ and $A'' = (A' \setminus \{x\}) \cup \{x'\}$. Then there exists a unique element $z' \in R$ such that
+We first prove the single-element swap identity: let $A' \in \binom{[n]}{d}$, let $x \in A'$, and let $R = [b, z]$ be the maximal contiguous clockwise run of $\scrB_{k+1}(A')$ containing $x$ (a union of one or more adjacent blocks of $\blocks_{k+1}(A')$ with empty intervening gaps, bounded immediately counterclockwise by $b-1 \in \scrG_{k+1}(A')$ and immediately clockwise by $z+1 \in \scrG_{k+1}(A')$; here $b-1 = z+1$ is allowed if $|\scrG_{k+1}(A')| = 1$). Set $x' = b-1$ and $A'' = (A' \setminus \{x\}) \cup \{x'\}$. Then there exists a unique $z' \in R$ such that
 \begin{equation}\label{eq:swap}
 \scrG_{k+1}(A'') = \bigl(\scrG_{k+1}(A') \setminus \{x'\}\bigr) \cup \{z'\}
 \qquad \text{and} \qquad
 f_{k+1}(A'') = \bigl(f_{k+1}(A') \setminus \{x\}\bigr) \cup \{z'\}.
 \end{equation}
-Indeed, let $W = [x', z]$ (of length $|R| + 1 = (k+1)|A' \cap R| + 1$) and $S'' = A'' \cap W = \{x'\} \cup ((A' \cap R) \setminus \{x\})$, so $|S''| = |A' \cap R|$. Partition $W$ greedily clockwise for $S''$ with density $k+1$: starting from each element $u \in S''$ not yet covered, open a block and close it at the first position $w$ where its length equals $(k+1)$ times its $S''$-count; any element not covered by a block is recorded as a gap. We show that no block can spill past $z$, and that $W$ contains a unique gap element $z' \in R$:
+Indeed, treat $W = [x', z]$ as a linear sequence of length $|R|+1 = (k+1)|A' \cap R|+1$, and set $S'' = A'' \cap W = \{x'\} \cup ((A' \cap R) \setminus \{x\})$, so $|S''| = |A' \cap R|$. Partition $W$ greedily left-to-right for $S''$ with density $k+1$: record any uncovered vertex outside $S''$ as a gap; at each uncovered vertex $u \in S''$, open a block and close it at the first position $w \in W$ where $|[u,w]| = (k+1)|[u,w] \cap S''|$. We check that every opened block closes inside $W$:
 \begin{itemize}
-\item For a block starting at $x'$, we have $|[x', z]| = (k+1)|S''| + 1 > (k+1)|[x', z] \cap S''|$, so the running length reaches $(k+1)$ times the running $S''$-count strictly before $z$ (since $|[x', z]| \equiv 1 \pmod{k+1}$).
-\item For a block starting at any $u \in S'' \cap R \subseteq A' \cap R$, because $R$ is a union of adjacent blocks of $\blocks_{k+1}(A')$ each satisfying Definition~\ref{def:block}(iii) and (iv), the prefix $[b, u-1]$ (empty if $u = b$) satisfies $|[b, u-1]| \le (k+1)|[b, u-1] \cap A'|$. Subtracting from $|R| = (k+1)|R \cap A'|$ gives
-\[
-|[u, z]| \ge (k+1)|[u, z] \cap A'| \ge (k+1)|[u, z] \cap S''|.
-\]
-Hence any block starting at $u$ closes at or before $z$, never spilling past $z$.
+\item For $u = x'$, $|[x', z]| = (k+1)|S''| + 1 > (k+1)|[x', z] \cap S''|$, so the running weight $(k+1)|[x', y] \cap S''| - |[x', y]|$ starts at $k > 0$, ends at $-1 < 0$, and drops by at most $1$ per step; hence it hits $0$ strictly before $z$.
+\item For any $u \in S'' \cap R \subseteq A' \cap R$, the (possibly empty) linear prefix of $R$ strictly before $u$ decomposes into complete blocks of $\blocks_{k+1}(A')$ plus at most one proper prefix, so its length is at most $(k+1)$ times its $A'$-count. Subtracting from $|R| = (k+1)|R \cap A'|$ gives $|[u, z]| \ge (k+1)|[u, z] \cap A'| \ge (k+1)|[u, z] \cap S''|$, so the running weight starting at $u$ is at most $0$ at $z$ and therefore hits $0$ at or before $z$.
 \end{itemize}
-By the same inequality, if the greedy partition produces any gap $g \in W$, then $g \neq x'$ (since $x' \in S''$), so $g \in R$. Let $g$ be the clockwise-first gap in $W$. Then $[x', g-1]$ consists entirely of complete blocks, so $|[x', g-1]| = (k+1)|[x', g-1] \cap S''|$ and therefore $|[g+1, z]| = (k+1)|[g+1, z] \cap S''|$. No second gap $g_2 \in [g+1, z]$ can occur: letting $g_2$ be the clockwise-first gap in $[g+1, z]$, the sub-arc $[g+1, g_2 - 1]$ (possibly empty if $g_2 = g+1$) consists entirely of complete blocks, so $|[g+1, g_2 - 1]| = (k+1)|[g+1, g_2 - 1] \cap S''|$. Since $g_2 \notin S''$, subtracting gives $|[g_2 + 1, z]| = (k+1)|[g_2 + 1, z] \cap S''| - 1$ (with $[g_2+1, z] = \emptyset$ if $g_2 = z$). If $S'' \cap [g_2 + 1, z] = \emptyset$, this reads $|[g_2+1, z]| = -1$, impossible. Otherwise, letting $u_2$ be the clockwise-first element of $S''$ in $[g_2 + 1, z]$, the arc $[g_2 + 1, u_2 - 1]$ contains no elements of $S''$, so $|[u_2, z]| \le |[g_2 + 1, z]| = (k+1)|[u_2, z] \cap S''| - 1$, contradicting the suffix bound $|[u_2, z]| \ge (k+1)|[u_2, z] \cap S''|$. Thus $W$ contains a unique gap $z' \in R$ (with $z' = g$ if an interior gap occurs, or $z' = z$ if all elements of $S''$ close inside $[x', z-1]$), and the total length of all blocks inside $W$ is $(k+1)|S''| = |R|$. Moreover, for each greedy block $[u, w]$, the difference $\Delta(y) := (k+1)|[u, y] \cap S''| - |[u, y]|$ equals $k > 0$ at $y = u$ and decreases by $1$ whenever $y \notin S''$ (increasing by $k$ whenever $y \in S''$); hence stopping at the first $w$ with $\Delta(w) = 0$ ensures $\Delta(y) \ge 1$ for every proper prefix $[u, y] \subsetneq [u, w]$, which is Definition~\ref{def:block}(iv). Replacing $R$ and $\{x'\}$ with this block-and-gap partition of $W$ while keeping all other blocks and gaps of $A'$ unchanged satisfies Definition~\ref{def:block}(i) to (iv) for $A''$ on $[n]$; uniqueness (Lemma~\ref{lem:basic-block}) gives \eqref{eq:swap}.
+Thus every element of $S''$ belongs to a complete block contained in $W$. For each greedy block $[u,w]$, the running weight is positive at every proper prefix (since it stops at the first zero), verifying Definition~\ref{def:block}(iv), and the total length of all blocks in $W$ is $(k+1)|S''| = |R| = |W| - 1$. Hence $W$ contains exactly one gap vertex $z'$; since $x' \in S''$, we have $z' \in R$. Replacing $R$ and $\{x'\}$ with this block-and-gap partition of $W$ while leaving all other blocks and gaps of $A'$ unchanged satisfies Definition~\ref{def:block}(i) to (iv) for $A''$ on $[n]$; uniqueness (Lemma~\ref{lem:basic-block}) gives \eqref{eq:swap}.
 
-Now index the $k$ gap elements of $\scrG_{k+1}(A)$ counterclockwise starting immediately before the maximal run $R_0$ of $\scrB_{k+1}(A)$ containing $x_0$ as $x_1, x_2, \dots, x_k$. Since $D \subseteq f_{k+1}(A)$ and $|D| \ge d+2$, we have $|f_{k+1}(A) \setminus D| = d+k-|D| \le k-2 < k$, so not all $k$ gap elements lie outside $D$; let $q \in \{0, \dots, k-1\}$ be minimal with $x_{q+1} \in D$. Note that $k \ge 2$, so the gaps $x_1,\dots,x_k$ are pairwise distinct. Set $A^{(0)} = A$ and $A^{(i+1)} = (A^{(i)} \setminus \{x_i\}) \cup \{x_{i+1}\}$ for $0 \le i \le q$. We prove by induction on $i$ ($0 \le i \le q$) that: (1) $x_i \in A^{(i)} \setminus D$; (2) the maximal run $R_i$ of $\scrB_{k+1}(A^{(i)})$ containing $x_i$ is precisely the clockwise open arc $(x_{i+1}, z_{i-1})$ (where $z_{-1} := x_k$); and (3) $x_{i+1}, \dots, x_k$ remain unchanged as the $k-i$ gaps of $\scrG_{k+1}(A^{(i)})$ in counterclockwise order before $R_i$ (for $i = 0$, note that $x_1, \dots, x_k$ are all $k$ gaps). For $i=0$ this holds by definition. Given (1) to (3) for $i$, \eqref{eq:swap} applies to $x_i \in R_i$ (it need not be the first element of $R_i$) and yields
-\begin{equation*}
+Now index the $k$ distinct gap elements of $\scrG_{k+1}(A)$ counterclockwise starting immediately before the maximal run $R_0$ of $\scrB_{k+1}(A)$ containing $x_0$ as $x_1, x_2, \dots, x_k$ (so $x_k$ lies immediately clockwise of $R_0$). Since $D \subseteq f_{k+1}(A)$ and $|D| \ge d+2$, we have $|f_{k+1}(A) \setminus D| = d+k-|D| \le k-2 < k$, so let $q \in \{0,\dots,k-1\}$ be minimal with $x_{q+1} \in D$. Set $A^{(0)} = A$ and $A^{(i+1)} = (A^{(i)} \setminus \{x_i\}) \cup \{x_{i+1}\}$ for $0 \le i \le q$. We prove by induction on $i$ ($0 \le i \le q$) that: (1) $x_i \in A^{(i)} \setminus D$; (2) the maximal run $R_i$ of $\scrB_{k+1}(A^{(i)})$ containing $x_i$ is precisely the clockwise open arc $(x_{i+1}, z_{i-1})$ (taking $z_{-1} := x_k$); and (3) $x_{i+1}, \dots, x_k$ remain unchanged as the first $k-i$ gaps of $\scrG_{k+1}(A^{(i)})$ in counterclockwise order before $R_i$. For $i=0$ this holds by definition. Given (1) to (3) for $i$, \eqref{eq:swap} applies to $x_i \in R_i$ and yields
+\[
 \scrG_{k+1}(A^{(i+1)}) = \bigl(\scrG_{k+1}(A^{(i)}) \setminus \{x_{i+1}\}\bigr) \cup \{z_i\},
 \qquad
 f_{k+1}(A^{(i+1)}) = \bigl(f_{k+1}(A^{(i)}) \setminus \{x_i\}\bigr) \cup \{z_i\}
-\end{equation*}
-for a unique $z_i \in R_i = (x_{i+1}, z_{i-1})$. Since $z_i$ lies strictly inside $(x_{i+1}, z_{i-1})$, all gaps $x_{i+2}, \dots, x_k$ lie outside $R_i \cup \{x_{i+1}\}$ and remain unchanged. If $i < q$, then $x_{i+1} \in A^{(i+1)} \setminus D$ (by minimality of $q$); in $A^{(i+1)}$, the gaps $x_{i+2}$ and $z_i$ remain gaps, the arc $(x_{i+2}, x_{i+1})$ (possibly empty) lies outside $R_i \cup \{x_{i+1}\}$ and stays in $\scrB_{k+1}(A^{(i+1)})$, and $[x_{i+1}, z_i - 1]$ consists entirely of complete blocks (since $z_i$ is the unique gap in the greedy partition of $[x_{i+1}, z_{i-1}-1]$), so the maximal run $R_{i+1}$ containing $x_{i+1}$ is precisely $(x_{i+2}, z_i)$. Thus (1) to (3) persist for $i+1$.
+\]
+for a unique $z_i \in R_i = (x_{i+1}, z_{i-1})$. Because $z_i$ lies strictly inside $(x_{i+1}, z_{i-1})$, the gaps $x_{i+2}, \dots, x_k$ lie outside $R_i \cup \{x_{i+1}\}$ and remain unchanged. If $i < q$, then $x_{i+1} \in A^{(i+1)} \setminus D$ (by minimality of $q$); in $A^{(i+1)}$, both $x_{i+2}$ and $z_i$ are gaps, the open arc $(x_{i+2}, x_{i+1})$ (possibly empty) lies outside $R_i \cup \{x_{i+1}\}$ and remains in $\scrB_{k+1}(A^{(i+1)})$, and the linear sequence from $x_{i+1}$ up to $z_i - 1$ consists entirely of complete blocks (as $z_i$ is the unique gap in the greedy partition of $[x_{i+1}, z_{i-1}-1]$), so $R_{i+1} = (x_{i+2}, z_i)$. Thus (1) to (3) hold for $i+1$.
 
-Finally, since $x_i \notin D$ for every $0 \le i \le q$, we obtain $D \subseteq f_{k+1}(A^{(i)}) \setminus \{x_i\} \subseteq f_{k+1}(A^{(i+1)})$ for all $0 \le i \le q$. For $0 \le i < q$, $x_{i+1} \notin D$ gives $|A^{(i+1)} \setminus D| = |A^{(i)} \setminus D|$. At $i = q$, $x_{q+1} \in D$ gives $|A^{(q+1)} \setminus D| = |A^{(q)} \setminus D| - 1 = |A \setminus D| - 1$, contradicting minimality.
+Since $x_i \notin D$ for all $0 \le i \le q$, we have $D \subseteq f_{k+1}(A^{(i)}) \setminus \{x_i\} \subseteq f_{k+1}(A^{(i+1)})$ for every $0 \le i \le q$. For $0 \le i < q$, $x_{i+1} \notin D$ gives $|A^{(i+1)} \setminus D| = |A^{(i)} \setminus D|$. At $i = q$, $x_{q+1} \in D$ gives $|A^{(q+1)} \setminus D| = |A^{(q)} \setminus D| - 1 = |A \setminus D| - 1$, contradicting minimality.
 \end{proof}
 
-\begin{lemma}[Higher Circular Representation, {\cite[Proposition~3.3]{GLS}}]\label{lem:gls-prop33}
-Let $d \ge 1$, $n \ge d$, $l \ge 0$, and $s \ge 1$ be integers satisfying $(s+1)(d+l+1) \le n+1$. Set $\eta = s+1$, $m = (n+1)s + n$, and for each $D \in \binom{[n]}{d+l}$ set
+\begin{lemma}[Higher Circular Representation with Partial Dummy Absorption]\label{lem:partial-abs}
+Let $n, r, s \in \mathbb{Z}_{\ge 1}$ satisfy $r \le n - 1$ and $\eta r \le n - 1$, where $\eta := s + 1$. Set $m := (n+1)s + n$, and for each $E \in \binom{[n]}{r}$ set
 \[
-\widetilde{D} = D \cup \{n+1, \dots, 2n - (d+l)\} \subseteq [m].
+T_E := \{n+1, \dots, 2n - r\} \subseteq \{n+1, \dots, m\},
+\qquad
+\widetilde{E} := E \cup T_E \subseteq [m].
 \]
-Then $|\widetilde{D}| = n$, $\eta |\widetilde{D}| = m - s \le m - 1$, all dummy elements $\{n+1, \dots, m\}$ lie in a single block of $\blocks_\eta(\widetilde{D})$, and $\scrG_\eta(\widetilde{D}) \subseteq [n] \setminus D$ with $|\scrG_\eta(\widetilde{D})| = s$. In particular, letting $g_\eta(D) := f_\eta(\widetilde{D}) \cap [n]$, we have $|g_\eta(D)| = d + l + s$, and the intervals $\{ [D, g_\eta(D)] : D \in \binom{[n]}{d+l} \}$ are pairwise disjoint.
+Then $|\widetilde{E}| = n$, $m - \eta |\widetilde{E}| = s$, all dummy marks $T_E$ lie in a single block of $\blocks_\eta(\widetilde{E})$, and at most $\max\{0, s - n + \eta r\}$ elements of $\scrG_\eta(\widetilde{E})$ lie in $\{n+1, \dots, m\}$. In particular, letting $g_\eta(E) := f_\eta(\widetilde{E}) \cap [n]$, we have
+\[
+|g_\eta(E)| \ge r + \min\{s,\; n - \eta r\},
+\]
+and the intervals $\{ [E, g_\eta(E)] : E \in \binom{[n]}{r} \}$ are pairwise disjoint.
 \end{lemma}
 
 \begin{proof}
-Clearly $|\widetilde{D}| = (d+l) + (n - d - l) = n$, and $m - \eta n = (n+1)s + n - (s+1)n = s \ge 1$. Also $m - n = (n+1)s \ge n+1 > n - (d+l)$, so $T_D := \{n+1, \dots, 2n-(d+l)\} \subseteq [n+1, m]$. Let $B_1, G_1, \dots, B_p, G_p$ be the unique block structure of $\widetilde{D}$ on $[m]$ with respect to $\eta = s+1$. Because consecutive elements of $T_D$ have distance $1 < \eta$, all of $T_D$ lies in a single block $B_w$. Write $B_w^{\mathrm{pre}} = B_w \cap [1, n]$ (before $n+1$) and $B_w^{\mathrm{post}} = B_w \cap [2n-(d+l)+1, m]$ (clockwise after $T_D$, possibly wrapping into $[1,n]$). If $B_w^{\mathrm{pre}} \neq \emptyset$, then (iv) gives $|B_w^{\mathrm{pre}}| \le \eta |B_w^{\mathrm{pre}} \cap D| - 1$, so by (iii),
+We have $|\widetilde{E}| = r + (n-r) = n$ and $m - \eta |\widetilde{E}| = (n+1)s + n - (s+1)n = s \ge 1$. Moreover $m - n = (n+1)s \ge n+1 > n-r$, so $T_E \subseteq \{n+1,\dots,m\}$ and Lemma~\ref{lem:basic-block} applies to $\widetilde{E}$ on $[m]$ with density $\eta = s+1 \ge 2$. Since $\eta \ge 2$, no block of $\blocks_\eta(\widetilde{E})$ can end at an element $u \in \widetilde{E}$ (otherwise removing $u$ would leave a nonempty proper prefix $P$ with $|P| + 1 = |P \cup \{u\}| = \eta |P \cap \widetilde{E}| + \eta > \eta |P \cap \widetilde{E}|$, contradicting Definition~\ref{def:block}(iv)). Therefore consecutive elements of $T_E$ belong to the same block, so all of $T_E$ lies in a single block $B_w \in \blocks_\eta(\widetilde{E})$.
+
+Let $J$ be the actual clockwise suffix of $B_w$ starting at $n+1$ and ending at the clockwise-last element of $B_w$ (allowing wrap-around past $m$ into $[1,n]$). Subtracting the possibly empty proper prefix $B_w \setminus J$ (which satisfies $|B_w \setminus J| \le \eta |(B_w \setminus J) \cap \widetilde{E}|$) from $|B_w| = \eta |B_w \cap \widetilde{E}|$ yields
 \[
-|B_w^{\mathrm{post}}| = \eta\bigl(|B_w^{\mathrm{pre}} \cap D| + |T_D| + |B_w^{\mathrm{post}} \cap \widetilde{D}|\bigr) - |B_w^{\mathrm{pre}}| - |T_D| \ge s |T_D| + 1.
+|J| \ge \eta |J \cap \widetilde{E}| \ge \eta |T_E| = \eta(n - r).
 \]
-If $B_w^{\mathrm{pre}} = \emptyset$, then similarly $|B_w^{\mathrm{post}}| \ge s |T_D|$. On the other hand, since $(s+1)(d+l+1) \le n+1$ implies $s(d+l+1) \le n - (d+l)$,
+Let $D_{\mathrm{dum}} := \{n+1,\dots,m\}$, which has cardinality $m - n = (n+1)s$. If $|J| \ge m - n$, then since $J$ is a clockwise arc starting at $n+1$, it covers all of $D_{\mathrm{dum}}$, leaving $0$ dummy gaps. If $|J| < m - n$, then $J \subsetneq D_{\mathrm{dum}}$ and the number of dummy gaps is at most
 \[
-m - (2n - (d+l)) = (n+1)s - (n - d - l) = s(n - d - l) + s(d+l+1) - (n - d - l) \le s |T_D|.
+(m - n) - |J| \le (n+1)s - (s+1)(n - r) = s - n + \eta r.
 \]
-Hence $B_w$ covers all of $\{2n-(d+l)+1, \dots, m\}$, so $\{n+1, \dots, m\} \subseteq B_w$ and $\scrG_\eta(\widetilde{D}) \subseteq [n] \setminus D$. Since $|\scrG_\eta(\widetilde{D})| = s$, we get $|g_\eta(D)| = d + l + s$. For disjointness, if $B \in [D, g_\eta(D)] \cap [D', g_\eta(D')]$ with $D \neq D' \in \binom{[n]}{d+l}$, then $B \cup T_D \in [\widetilde{D}, f_\eta(\widetilde{D})] \cap [\widetilde{D'}, f_\eta(\widetilde{D'})]$, contradicting Lemma~\ref{lem:basic-block} since $m - \eta |\widetilde{D}| = s = \eta - 1$.
+Hence $|\scrG_\eta(\widetilde{E}) \cap D_{\mathrm{dum}}| \le \max\{0, s - n + \eta r\}$. Since $|\scrG_\eta(\widetilde{E})| = s$ and $\scrG_\eta(\widetilde{E}) \cap E = \emptyset$, the number of real gaps satisfies
+\[
+|\scrG_\eta(\widetilde{E}) \cap [n]| \ge s - \max\{0, s - n + \eta r\} = \min\{s,\; n - \eta r\} \ge 1,
+\]
+giving $|g_\eta(E)| = r + |\scrG_\eta(\widetilde{E}) \cap [n]| \ge r + \min\{s, n - \eta r\}$. (When $(s+1)(r+1) \le n+1$, we have $s - n + \eta r \le 0$ and recover full dummy absorption $|g_\eta(E)| = r + s$, as in \cite[Proposition~3.3]{GLS}.)
+
+For pairwise disjointness, note that $T_E$ depends only on $n$ and $r$. If $B \in [E, g_\eta(E)] \cap [E', g_\eta(E')]$ for distinct $E, E' \in \binom{[n]}{r}$, then $B \cup T_E \in [\widetilde{E}, f_\eta(\widetilde{E})] \cap [\widetilde{E'}, f_\eta(\widetilde{E'})]$, contradicting Lemma~\ref{lem:basic-block} since $m - \eta |\widetilde{E}| = s = \eta - 1$.
 \end{proof}
 
 \begin{lemma}[Constant-Density Cross-Level Disjointness]\label{lem:cross-disjoint}
-Let $d \ge 1$, $n \ge d$, $s \ge 1$, and $2 \le q < l$ be integers satisfying $(s+1)(d+l+1) \le n+1$. Set $\eta = s+1$ and $m = (n+1)s + n$, and define $g_\eta(C) = f_\eta(\widetilde{C}) \cap [n]$ and $g_\eta(D) = f_\eta(\widetilde{D}) \cap [n]$ as in Lemma~\ref{lem:gls-prop33} for $C \in \binom{[n]}{d+q}$ and $D \in \binom{[n]}{d+l}$. If $D \notin [C, g_\eta(C)]$, then $[C, g_\eta(C)] \cap [D, g_\eta(D)] = \emptyset$.
+Let $n, s, r_1, r_2 \in \mathbb{Z}_{\ge 1}$ satisfy $r_1 < r_2 \le n - 1$ and $\eta r_2 \le n - 1$, where $\eta := s + 1$. Set $m := (n+1)s + n$ and define $g_\eta(C) = f_\eta(\widetilde{C}) \cap [n]$ and $g_\eta(D) = f_\eta(\widetilde{D}) \cap [n]$ as in Lemma~\ref{lem:partial-abs} for $C \in \binom{[n]}{r_1}$ and $D \in \binom{[n]}{r_2}$. If $D \notin [C, g_\eta(C)]$, then $[C, g_\eta(C)] \cap [D, g_\eta(D)] = \emptyset$.
 \end{lemma}
 
 \begin{proof}
-Because $q < l$, we have $(s+1)(d+q+1) < (s+1)(d+l+1) \le n+1$, so Lemma~\ref{lem:gls-prop33} applies to both $C$ and $D$ on the \emph{same} circle $[m]$ with the \emph{same} density $\eta = s+1$. Moreover, $T_D = \{n+1, \dots, 2n-d-l\} \subsetneq \{n+1, \dots, 2n-d-q\} = T_C$.
+Since $\eta r_1 < \eta r_2 \le n - 1$, Lemma~\ref{lem:partial-abs} applies to both $C$ and $D$ on the same ambient circle $[m]$ with the same density $\eta = s+1$ (full dummy absorption is not required). Moreover, $2n - r_2 < 2n - r_1$, so $T_D \subsetneq T_C$.
 
-Suppose for contradiction that $[C, g_\eta(C)] \cap [D, g_\eta(D)] \neq \emptyset$. Then $C \cup D \in [C, g_\eta(C)] \cap [D, g_\eta(D)]$, so $D \subseteq C \cup \scrG_\eta(\widetilde{C})$ and $C \subseteq D \cup \scrG_\eta(\widetilde{D})$. Since $D \notin [C, g_\eta(C)]$ while $D \subseteq g_\eta(C)$, we must have $C \not\subseteq D$. Choose $c \in C \setminus D$; then $c \in \scrG_\eta(\widetilde{D}) \subseteq [n]$.
+Suppose for contradiction that $[C, g_\eta(C)] \cap [D, g_\eta(D)] \neq \emptyset$. Then $C \cup D \in [C, g_\eta(C)] \cap [D, g_\eta(D)]$, so $D \subseteq C \cup \scrG_\eta(\widetilde{C})$ and $C \subseteq D \cup \scrG_\eta(\widetilde{D})$. Since $D \notin [C, g_\eta(C)]$ while $D \subseteq g_\eta(C)$, we must have $C \not\subseteq D$. Pick $c \in C \setminus D$; then $c \in \scrG_\eta(\widetilde{D}) \cap [n]$.
 
-Let $B_1, G_1, \dots, B_p, G_p$ be the block structure of $\widetilde{D}$ on $[m]$ with respect to $\eta$, ordered so that $c \in G_1$. Let $C' \in \blocks_\eta(\widetilde{C})$ be the unique block containing $c$, and let $c_0 \in \widetilde{C}$ be the clockwise-first element of $C'$. We prove by clockwise induction along the arc $[c, c-1]$ in $[m]$ that for every $y \in [c, c-1]$:
-\begin{enumerate}
-\item[(a)] $y \in C'$; and
-\item[(b)] if $y \in \widetilde{D}$, then $y \in \widetilde{C}$.
-\end{enumerate}
-For $y = c$, (a) holds by definition and (b) is vacuous since $c \in \scrG_\eta(\widetilde{D})$ implies $c \notin \widetilde{D}$. Now take $y \in [c+1, c-1]$ and assume (a) and (b) hold for all elements of $[c, y-1]$.
-
-If $c_0 \in [c+1, y-1]$, then because $C'$ is a clockwise contiguous arc starting at $c_0$ and containing $c$, it covers the entire clockwise arc $[c_0, c]$, which contains $y$; hence $y \in C'$. Suppose instead that $c_0 \notin [c+1, y-1]$. The arc $[c, y-1]$ contains at most $|\scrG_\eta(\widetilde{D})| = s = \eta - 1$ elements of $\scrG_\eta(\widetilde{D})$, while $[c, y-1] \cap \scrB_\eta(\widetilde{D})$ decomposes into complete blocks $B_v$ (each satisfying $|B_v| = \eta |B_v \cap \widetilde{D}|$ by (iii)) plus at most one proper prefix $P$ of the block containing $y$ (satisfying $|P| \le \eta |P \cap \widetilde{D}| - 1$ by (iv), or $P = \emptyset$ if $y \in \scrG_\eta(\widetilde{D})$ or $y$ is the first element of its block). Therefore,
+Let $J$ be the clockwise suffix starting at $c$ of the unique block $B' \in \blocks_\eta(\widetilde{C})$ containing $c$ (so $1 \le |J| \le m - 1$). Subtracting the possibly empty proper prefix $B' \setminus J$ from $|B'| = \eta |B' \cap \widetilde{C}|$ yields $|J| \ge \eta |J \cap \widetilde{C}|$. On the other hand, because $c \in \scrG_\eta(\widetilde{D})$, no block of $\blocks_\eta(\widetilde{D})$ begins before $c$ and enters $J$. Hence $J \cap \scrB_\eta(\widetilde{D})$ decomposes into complete blocks of $\blocks_\eta(\widetilde{D})$ plus at most one proper prefix at the end of $J$, while $|J \cap \scrG_\eta(\widetilde{D})| \le |\scrG_\eta(\widetilde{D})| = s = \eta - 1$. Therefore
 \[
-|[c, y-1]| \le (\eta - 1) + \eta |[c, y-1] \cap \widetilde{D}|.
+|J| \le (\eta - 1) + \eta |J \cap \widetilde{D}|.
 \]
-By induction hypothesis (b), $[c, y-1] \cap \widetilde{D} \subseteq [c, y-1] \cap \widetilde{C}$, and since $c \in \widetilde{C} \setminus \widetilde{D}$ lies in $[c, y-1]$, we have $|[c, y-1] \cap \widetilde{C}| \ge 1 + |[c, y-1] \cap \widetilde{D}|$. Thus
-\[
-|[c, y-1]| + 1 \le \eta(1 + |[c, y-1] \cap \widetilde{D}|) \le \eta |[c, y-1] \cap \widetilde{C}|.
-\]
-If $c_0 = c$, then $[c_0, y-1] = [c, y-1]$ so $|[c_0, y-1]| + 1 \le \eta |[c_0, y-1] \cap \widetilde{C}|$. If $c_0 \neq c$, then $c_0 \notin [c, y-1]$ implies that $[c_0, c-1]$ is a proper prefix of $C'$ disjoint from $[c, y-1]$; adding $|[c_0, c-1]| + 1 \le \eta |[c_0, c-1] \cap \widetilde{C}|$ yields
-\[
-|[c_0, y-1]| + 1 = |[c_0, c-1]| + |[c, y-1]| + 1 \le \eta |[c_0, y-1] \cap \widetilde{C}| - 1 < \eta |[c_0, y-1] \cap \widetilde{C}|.
-\]
-By induction hypothesis (a), $y-1 \in C'$. If $C'$ ended at $y-1$, then $C' = [c_0, y-1]$ and property (iii) would give $|[c_0, y-1]| = \eta |[c_0, y-1] \cap \widetilde{C}|$, contradicting $|[c_0, y-1]| + 1 \le \eta |[c_0, y-1] \cap \widetilde{C}|$. Thus $y \in C'$, proving (a).
-
-For (b), suppose $y \in \widetilde{D}$. If $y \in [n]$, then $y \in D \subseteq C \cup \scrG_\eta(\widetilde{C})$; since $y \in C' \subseteq \scrB_\eta(\widetilde{C})$, we have $y \notin \scrG_\eta(\widetilde{C})$ and hence $y \in C \subseteq \widetilde{C}$. If $y \in \{n+1, \dots, m\}$, then $y \in T_D \subset T_C \subseteq \widetilde{C}$.
-
-This completes the induction. Consequently, $D = \widetilde{D} \cap [n] \subseteq \widetilde{C} \cap [n] = C$, contradicting $|D| = d + l > d + q = |C|$.
+We verify $J \cap \widetilde{D} \subseteq J \cap \widetilde{C}$. Take $y \in J \cap \widetilde{D}$. If $y \in [n]$, then $y \in D \subseteq C \cup \scrG_\eta(\widetilde{C})$; since $y \in J \subseteq \scrB_\eta(\widetilde{C})$, we have $y \notin \scrG_\eta(\widetilde{C})$ and thus $y \in C \subseteq \widetilde{C}$. If $y \in \{n+1,\dots,m\}$, then $y \in T_D \subset T_C \subseteq \widetilde{C}$. Finally, $c \in J \cap (\widetilde{C} \setminus \widetilde{D})$, so $|J \cap \widetilde{D}| \le |J \cap \widetilde{C}| - 1$. Substituting gives $|J| \le \eta |J \cap \widetilde{C}| - 1$, contradicting $|J| \ge \eta |J \cap \widetilde{C}|$.
 \end{proof}
 
 \section{Proofs of the Main Theorems}\label{sec:proofs}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main1}]
-The upper bound $\sdepth(I_{n,d}) \le d + k$ holds by Lemma~\ref{lem:upper} since $(n-d)/(d+1) = k$.
+The upper bound $\sdepth(I_{n,d}) \le d+k$ holds by Lemma~\ref{lem:upper} since $(n-d)/(d+1) = k$.
 
-For the lower bound, let
+For the lower bound, set
 \[
-t := \min\!\left(d+k,\; \left\lfloor \frac{d+1+\sqrt{(d+1)^2+4(n+1)}}{2} \right\rfloor\right).
+t := \min\!\left(d+k,\; \left\lfloor \frac{d+2+\sqrt{d^2+4(n-1)}}{2} \right\rfloor\right).
 \]
-If $t \le d+3$, then $\sdepth(I_{n,d}) \ge d+3 \ge t$ by \cite[Theorem~1.1]{KSSY}. Assume now that $t \ge d+4$, and set $s := t - d - 2 \ge 2$ and $\eta := s + 1 = t - d - 1 \ge 3$. Note that $s \le k - 2$ (since $t \le d+k$), so $k \ge 4$. Moreover, $t \le (d+1+\sqrt{(d+1)^2+4(n+1)})/2$ is equivalent to $(2t - (d+1))^2 \le (d+1)^2 + 4(n+1)$, which expands to
+If $t \le d+3$, then $\sdepth(I_{n,d}) \ge d+3 \ge t$ by \cite[Theorem~1.1]{KSSY} (exact equality for $k=3$ and lower bound for $k \ge 4$). Assume now that $t \ge d+4$, and put $s := t - d - 2 \ge 2$ and $\eta := s + 1 = t - d - 1 \ge 3$. Since $t \le d+k$, we have $s \le k - 2$ and $k \ge 4$. Moreover, $t \le (d+2+\sqrt{d^2+4(n-1)})/2$ is equivalent to $(2t - (d+2))^2 \le d^2 + 4(n-1)$, which simplifies to
 \[
-t(t - d - 1) \le n + 1 \quad \Longleftrightarrow \quad (s+1)(d+s+2) \le n + 1.
+t^2 - (d+2)t + (d+2) \le n \quad \Longleftrightarrow \quad t + s(t-1) \le n.
 \]
-Hence, for every integer $l \in \{2, 3, \dots, s+1\}$, we have $(s+1)(d+l+1) \le (s+1)(d+s+2) \le n+1$, so Lemma~\ref{lem:gls-prop33} constructs the pairwise disjoint family $\scrI_{n,d+l,\eta} = \{ [D, g_\eta(D)] : D \in \binom{[n]}{d+l} \}$ with top cardinalities
+For every integer $l \in \{2, 3, \dots, s+1\}$, setting $r := d + l \in \{d+2, \dots, t-1\}$, we have $sr \le s(t-1)$ and therefore $n - sr \ge n - s(t-1) \ge t$. In particular, $n - \eta r = (n - sr) - r \ge t - r \ge 1$ (so $\eta r \le n - 1$), $r + (n - \eta r) = n - sr \ge t$, and $r + s \ge d + 2 + s = t$. Hence Lemma~\ref{lem:partial-abs} constructs the pairwise disjoint family $\scrI_{n,r,\eta} = \{ [E, g_\eta(E)] : E \in \binom{[n]}{r} \}$ with top cardinalities
 \[
-|g_\eta(D)| = d + l + s \ge d + 2 + s = t.
+|g_\eta(E)| \ge r + \min\{s,\; n - \eta r\} \ge t.
 \]
 
 We build a family $\scrP$ of intervals in $P_{I_{n,d}}$ greedily by levels:
 \begin{enumerate}
-\item Start with $\scrP_0 := \scrI_{n,d,k+1}$ (using the circular representation of $[n]$ with density $k+1$). By Lemma~\ref{lem:no-superset}(a),(b), the intervals in $\scrP_0$ are pairwise disjoint, have top cardinality $d+k \ge t$, and cover every $d$-subset and every $(d+1)$-subset of $[n]$.
+\item Set $\scrP_0 := \scrI_{n,d,k+1}$ (using the circular representation of $[n]$ with density $k+1$) and $\scrP_1 := \scrP_0$. By Lemma~\ref{lem:no-superset}(a),(b), the intervals in $\scrP_0$ are pairwise disjoint, have top cardinality $d+k \ge t$, and cover every $d$-subset and every $(d+1)$-subset of $[n]$.
 \item For each $l = 2, 3, \dots, s+1$ in turn, define
 \[
-\scrP_l := \scrP_{l-1} \cup \bigl\{ [D, g_\eta(D)] \in \scrI_{n,d+l,\eta} : D \text{ is not covered by } \scrP_{l-1} \bigr\}.
+\scrP_l := \scrP_{l-1} \cup \bigl\{ [E, g_\eta(E)] \in \scrI_{n,d+l,\eta} : E \text{ is not covered by } \scrP_{l-1} \bigr\}.
 \]
-\item Finally, obtain $\scrP$ from $\scrP_{s+1}$ by adding every remaining uncovered subset $X \in P_{I_{n,d}}$ as a singleton interval $[X, X]$.
+\item Finally, form $\scrP$ from $\scrP_{s+1}$ by adding every remaining uncovered subset $X \in P_{I_{n,d}}$ as a singleton interval $[X, X]$.
 \end{enumerate}
 
-By construction, $\scrP$ covers all of $P_{I_{n,d}}$. Every interval in $\scrP_0$ has top cardinality $d+k \ge t$, every interval in $\scrP_l \setminus \scrP_{l-1}$ ($2 \le l \le s+1$) has top cardinality $d+l+s \ge t$, and every uncovered subset $X$ added as a singleton has cardinality $|X| \ge d + s + 2 = t$ (since levels $d$ and $d+1$ are covered by $\scrP_0$, and levels $d+2, \dots, d+s+1$ are covered by $\scrP_{s+1}$).
+By construction, $\scrP$ covers $P_{I_{n,d}}$. Intervals in $\scrP_0$ have top cardinality $d+k \ge t$, intervals in $\scrP_l \setminus \scrP_{l-1}$ ($2 \le l \le s+1$) have top cardinality at least $t$, and every singleton $X$ added in step~3 satisfies $|X| \ge d + s + 2 = t$ (since levels $d$ and $d+1$ are covered by $\scrP_1 = \scrP_0$, and levels $d+2, \dots, d+s+1$ are covered by $\scrP_{s+1}$).
 
-It remains to verify that all intervals in $\scrP_{s+1}$ are pairwise disjoint. Take two distinct intervals $I_1, I_2 \in \scrP_{s+1}$.
+To verify pairwise disjointness in $\scrP_{s+1}$, take distinct intervals $I_1, I_2 \in \scrP_{s+1}$:
 \begin{itemize}
 \item If $I_1, I_2 \in \scrP_0$, they are disjoint by Lemma~\ref{lem:no-superset}(a).
-\item If $I_1, I_2 \in \scrP_l \setminus \scrP_{l-1}$ for some $2 \le l \le s+1$, they are disjoint by Lemma~\ref{lem:gls-prop33}.
-\item If $I_1 \in \scrP_0$ and $I_2 = [D, g_\eta(D)] \in \scrP_l \setminus \scrP_{l-1}$ ($2 \le l \le s+1$), then $D$ is not covered by $\scrP_0 = \scrI_{n,d,k+1}$. By Lemma~\ref{lem:no-superset}(c), no superset of $D$ is covered by $\scrI_{n,d,k+1}$; since every element of $I_2$ is a superset of $D$, $I_1 \cap I_2 = \emptyset$.
-\item If $I_1 = [C, g_\eta(C)] \in \scrP_q \setminus \scrP_{q-1}$ and $I_2 = [D, g_\eta(D)] \in \scrP_l \setminus \scrP_{l-1}$ with $2 \le q < l \le s+1$, then by step~2 of the construction, $D$ is not covered by $\scrP_{l-1}$, so in particular $D \notin [C, g_\eta(C)]$. Since $(s+1)(d+l+1) \le n+1$, Lemma~\ref{lem:cross-disjoint} gives $I_1 \cap I_2 = \emptyset$.
+\item If $I_1, I_2 \in \scrP_l \setminus \scrP_{l-1}$ for some $2 \le l \le s+1$, they are disjoint by Lemma~\ref{lem:partial-abs}.
+\item If $I_1 \in \scrP_0$ and $I_2 = [E, g_\eta(E)] \in \scrP_l \setminus \scrP_{l-1}$ ($2 \le l \le s+1$), then $E$ is not covered by $\scrP_{l-1} \supseteq \scrP_0 = \scrI_{n,d,k+1}$. By Lemma~\ref{lem:no-superset}(c), no superset of $E$ is covered by $\scrI_{n,d,k+1}$, so $I_1 \cap I_2 = \emptyset$.
+\item If $I_1 = [C, g_\eta(C)] \in \scrP_q \setminus \scrP_{q-1}$ and $I_2 = [D, g_\eta(D)] \in \scrP_l \setminus \scrP_{l-1}$ with $2 \le q < l \le s+1$, then $D$ is not covered by $\scrP_{l-1}$, so $D \notin [C, g_\eta(C)]$. Since $\eta(d+l) \le n - 1$, Lemma~\ref{lem:cross-disjoint} gives $I_1 \cap I_2 = \emptyset$.
 \end{itemize}
-Therefore $\scrP$ is a valid interval partition of $P_{I_{n,d}}$ with minimum top cardinality at least $t$, proving $\sdepth(I_{n,d}) \ge t$.
+Thus $\scrP$ is a valid interval partition of $P_{I_{n,d}}$ with minimum top cardinality at least $t$, proving $\sdepth(I_{n,d}) \ge t$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:doubled}]
-For $n = (d+1)k+d$, we have $n+1 = (d+1)(k+1)$. The inequality $(k-1)(d+k) \le (d+1)(k+1)$ is equivalent to $k^2 - 2k - 1 \le 2d$. When $k \ge 4$, since $2d$ is even, $2d \ge k^2 - 2k - 1$ holds if and only if $d \ge \lfloor (k^2-2k)/2 \rfloor$ (for $k=3$, $k^2-2k-1 = 2 \le 2d$ holds for all $d \ge 1$). In terms of $k$, $k^2 - 2k - 1 \le 2d$ is equivalent to $(k-1)^2 \le 2d+2$, i.e.\ $k \le \lfloor 1+\sqrt{2d+2} \rfloor$. Whenever this holds, $t = d+k$ satisfies $t(t-d-1) = (d+k)(k-1) \le n+1$, so Theorem~\ref{thm:main1} yields $\sdepth(I_{n,d}) = d+k$. Finally, for $k \ge 4$, checking both parities of $k$ gives the exact savings identity: if $k = 2m$ ($m \ge 2$), then $(4m^2-2m-1)-(2m^2-2m) = 2m^2-1 = \lfloor (4m^2-1)/2 \rfloor$; if $k = 2m+1$ ($m \ge 1$), then $(4m^2+2m-1)-(2m^2-1) = 2m^2+2m = \lfloor (4m^2+4m)/2 \rfloor$.
+For $n = (d+1)k+d$, substituting $t = d+k$ and $s = k-2$ into $t + s(t-1) \le n$ gives
+\[
+(d+k) + (k-2)(d+k-1) \le (d+1)k+d
+\quad \Longleftrightarrow \quad
+(k-1)(k-2) \le 2d
+\quad \Longleftrightarrow \quad
+d \ge \binom{k-1}{2}.
+\]
+In terms of $k$, $k^2 - 3k + 2 \le 2d$ is equivalent to $(2k-3)^2 \le 8d+1$, i.e., $k \le \lfloor (3+\sqrt{8d+1})/2 \rfloor$. Whenever this holds (for $k=3$, it holds for all $d \ge 1$), Theorem~\ref{thm:main1} gives $\sdepth(I_{n,d}) = d+k$. For $k \ge 4$,
+\[
+d_{\mathrm{GLS}}(k) - d_{\mathrm{ours}}(k) = (k^2 - k - 1) - \frac{k^2 - 3k + 2}{2} = \frac{k^2 + k - 4}{2} = \binom{k+1}{2} - 2. \qedhere
+\]
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main2}]
-By \cite[Theorem~1.1]{KSSY} and Lemma~\ref{lem:upper}, part~(a) is already known for $1 \le d \le n < 5d+4$. By Lemma~\ref{lem:induction} with $k=4$ and Lemma~\ref{lem:upper}, to prove both (a) and (b) for all $d \ge 1$ and $n \ge 5d+4$, it suffices to show that
-\[
-\sdepth(I_{5d+4,d}) \ge d+4 \qquad \text{for every integer } d \ge 1.
-\]
-We consider four cases:
+By \cite[Theorem~1.1]{KSSY} and Lemma~\ref{lem:upper}, part~(a) holds for all $1 \le d \le n < 5d+4$. For $n \ge 5d+4$, we separate the purely analytical range from the single finite certificate:
 \begin{itemize}
-\item \textbf{Case $d = 1$ ($I_{9,1}$).} By \cite{BHKTY}, $\sdepth(I_{9,1}) = \lceil 9/2 \rceil = 5$.
-\item \textbf{Case $d = 2$ ($I_{14,2}$).} We partition the 6{,}461 subsets of sizes 2 to 6 in $P_{I_{14,2}}$ into intervals of top cardinality 6 (all remaining subsets of sizes at least 7 are added as singletons). First, take $\scrP_0 = \scrI_{14,2,5}$ (91 pairwise disjoint intervals of top cardinality 6, covering all $\binom{14}{2} = 91$ pairs and all $\binom{14}{3} = 364$ triples, $546$ of the $\binom{14}{4} = 1{,}001$ 4-subsets, $364$ of the $\binom{14}{5} = 2{,}002$ 5-subsets, and $91$ of the $\binom{14}{6} = 3{,}003$ 6-subsets). Second, for each of the $455$ uncovered 4-subsets $D \subseteq [14]$, take $[D, f_3(D)]$ on the pure circular representation of $[14]$ with density $\eta = 3$ (no dummy points needed since $3 \cdot 4 = 12 = 14 - 2$ and $|\scrG_3(D)| = 2 = 3-1$). These 455 intervals are pairwise disjoint by Lemma~\ref{lem:basic-block} and disjoint from $\scrP_0$ by Lemma~\ref{lem:no-superset}(c). They cover all $455$ remaining 4-subsets, $455 \cdot 2 = 910$ additional 5-subsets, and $455$ additional 6-subsets, leaving a $\mathbb{Z}_{14}$-invariant set $U_5$ of $728$ uncovered 5-subsets (52 orbits, each of stabilizer size $1$) and a $\mathbb{Z}_{14}$-invariant set $U_6$ of $2{,}457$ uncovered 6-subsets. Third, Table~\ref{tab:orbit-rules} in Appendix~\ref{app:certs} (stored in \texttt{data/matching\_14\_2.json}) specifies 52 orbit pairs $(X, x)$ whose cyclic shifts $\{ [X+r, (X \cup \{x\}) + r] : r \in \mathbb{Z}_{14} \}$ form $52 \cdot 14 = 728$ pairwise disjoint intervals $[Y, Y \cup \{y\}]$ with $Y \in U_5$ and $Y \cup \{y\} \in U_6$. Finally, the remaining $2{,}457 - 728 = 1{,}729$ uncovered 6-subsets are added as singletons. Exact verification over all 6{,}461 subsets confirms zero collisions and complete coverage (see \texttt{scripts/verify\_zero\_float.py}). Hence $\sdepth(I_{14,2}) \ge 6$.
-\item \textbf{Case $d = 3$ ($I_{19,3}$).} We partition the 93{,}993 subsets of sizes 3 to 7 in $P_{I_{19,3}}$ into intervals of top cardinality 7. First, take $\scrP_0 = \scrI_{19,3,5}$ (969 pairwise disjoint intervals covering all $\binom{19}{3} = 969$ 3-subsets, all $\binom{19}{4} = 3{,}876$ 4-subsets, $5{,}814$ of the $\binom{19}{5} = 11{,}628$ 5-subsets, $3{,}876$ of the $\binom{19}{6} = 27{,}132$ 6-subsets, and $969$ of the $\binom{19}{7} = 50{,}388$ 7-subsets). Second, since $3 \cdot (3+2+1) = 18 \le 20 = 19+1$, Lemma~\ref{lem:gls-prop33} constructs $\scrI_{19,5,3}$ with $m = 59$ and $s = 2$; adding $[D, g_3(D)]$ for each of the $5{,}814$ uncovered 5-subsets gives 5{,}814 intervals of top cardinality 7, pairwise disjoint by Lemma~\ref{lem:gls-prop33} and disjoint from $\scrP_0$ by Lemma~\ref{lem:no-superset}(c). This covers all remaining 5-subsets, $5{,}814 \cdot 2 = 11{,}628$ additional 6-subsets, and $5{,}814$ additional 7-subsets, leaving $|U_6| = 11{,}628$ uncovered 6-subsets and $|U_7| = 43{,}605$ uncovered 7-subsets. Third, the exact integer certificate \texttt{data/matching\_19\_3\_adds.json} (11{,}628 integers in $\{0,\dots,18\}$) assigns to each $Y \in U_6$ (in lexicographic order on $\{0,\dots,18\}$) a distinct element $y \notin Y$ with $Y \cup \{y\} \in U_7$. Finally, the remaining $43{,}605 - 11{,}628 = 31{,}977$ uncovered 7-subsets are added as singletons. Exact verification over all 93{,}993 subsets confirms zero collisions and complete coverage. Hence $\sdepth(I_{19,3}) \ge 7$.
-\item \textbf{Case $d \ge 4$ ($I_{5d+4,d}$).} Applying Corollary~\ref{cor:doubled} with $k = 4$, we have $k^2 - 2k - 1 = 7 \le 8 \le 2d$ (equivalently $3(d+4) \le 5(d+1)$). Thus $\sdepth(I_{5d+4,d}) = d+4$ purely analytically.
+\item \textbf{Analytical anchor $d = 1$ ($n \ge 9$).} By \cite{BHKTY}, $\sdepth(I_{n,1}) = \lceil n/2 \rceil \ge 5$ for all $n \ge 9$ (and $\ge 6$ for all $n \ge 11$).
+\item \textbf{Analytical anchor $d = 2, n \ge 17$.} Applying Theorem~\ref{thm:main1} at $d=2, k=5$ ($n=17$) gives $\lfloor (4+\sqrt{4+64})/2 \rfloor = \lfloor 2+\sqrt{17} \rfloor = 6$, so $\sdepth(I_{17,2}) \ge 6$. Since $\sdepth(I_{n,1}) \ge 6$ for all $n \ge 11$, repeated application of the one-step recursion in Lemma~\ref{lem:induction} proves $\sdepth(I_{n,2}) \ge 6$ for all $n \ge 17$ purely analytically.
+\item \textbf{Analytical case $d = 3$ ($n \ge 19$).} Applying Corollary~\ref{cor:doubled} with $k=4, d=3$ gives $(4-1)(4-2) = 6 \le 2 \cdot 3$, so $\sdepth(I_{19,3}) = 7$ purely analytically. (Explicitly, in the construction of Theorem~\ref{thm:main1} with $s=2, \eta=3, m=59$, $\scrP_0 = \scrI_{19,3,5}$ gives 969 intervals; level $r=5$ contributes 5{,}814 intervals from full absorption; and level $r=6$ covers all 11{,}628 remaining 6-subsets via partial absorption with at least $\min\{2, 19 - 3\cdot 6\} = 1$ real gap: specifically, 3{,}438 intervals have 1 real gap and 8{,}190 have 2 real gaps, leaving 23{,}787 singletons at size~7 if untruncated, or 31{,}977 if each 2-gap interval is truncated to one real gap). Since $\sdepth(I_{n,2}) \ge 6$ for all $n \ge 19$, the one-step recursion in Lemma~\ref{lem:induction} yields $\sdepth(I_{n,3}) \ge 7$ for all $n \ge 19$ purely analytically.
+\item \textbf{Analytical case $d \ge 4$ ($n \ge 5d+4$).} For every $d \ge 4$, Corollary~\ref{cor:doubled} with $k=4$ gives $(4-1)(4-2) = 6 \le 2d$, hence $\sdepth(I_{5d+4,d}) = d+4$ purely analytically. Inducting on $d \ge 4$ (with base $d=3, n \ge 19$ proved purely analytically above) and on $n \ge 5d+4$ via the one-step recursion in Lemma~\ref{lem:induction} yields $\sdepth(I_{n,d}) \ge d+4$ for all $d \ge 4$ and $n \ge 5d+4$ without invoking any finite certificate.
+\item \textbf{Case $d = 2, n \in \{14,15,16\}$ ($I_{14,2}$ certificate).} We partition the 6{,}461 subsets of sizes 2 to 6 in $P_{I_{14,2}}$ into intervals of top cardinality 6 (all subsets of sizes $\ge 7$ become singletons). First, take $\scrP_0 = \scrI_{14,2,5}$ (91 pairwise disjoint intervals covering all 91 pairs, all 364 triples, 546 of 1{,}001 4-subsets, 364 of 2{,}002 5-subsets, and 91 of 3{,}003 6-subsets). Second, for each of the 455 uncovered 4-subsets $D \subseteq [14]$, take $[D, f_3(D)]$ on the pure circular representation of $[14]$ with $\eta = 3$ ($3 \cdot 4 = 12 = 14 - 2$); these 455 intervals are pairwise disjoint by Lemma~\ref{lem:basic-block} and disjoint from $\scrP_0$ by Lemma~\ref{lem:no-superset}(c). They cover all 455 remaining 4-subsets, $455 \cdot 2 = 910$ additional 5-subsets, and 455 additional 6-subsets, leaving a $\mathbb{Z}_{14}$-invariant set $U_5$ of 728 uncovered 5-subsets and a $\mathbb{Z}_{14}$-invariant set $U_6$ of 2{,}457 uncovered 6-subsets. Third, Table~\ref{tab:orbit-rules} in Appendix~\ref{app:certs} lists 52 orbit rules $(X, x)$ (verified both by the hand-checkable argument in Appendix~\ref{app:certs} and exhaustively by \texttt{scripts/\allowbreak verify\_zero\_float.py}) whose cyclic shifts $\{ [X+r, (X \cup \{x\}) + r] : r \in \mathbb{Z}_{14} \}$ form $52 \cdot 14 = 728$ intervals $[Y, Y \cup \{y\}]$ with $Y \in U_5$, $Y \cup \{y\} \in U_6$, pairwise distinct sources (covering all of $U_5$), and 728 pairwise distinct 6-element tops in $U_6$. The remaining $2{,}457 - 728 = 1{,}729$ uncovered 6-subsets are added as singletons. Hence $\sdepth(I_{14,2}) \ge 6$. Finally, since $\sdepth(I_{14,1}) \ge 6$ and $\sdepth(I_{15,1}) \ge 6$ by \cite{BHKTY}, the one-step recursion gives $\sdepth(I_{15,2}) \ge 6$ and $\sdepth(I_{16,2}) \ge 6$.
 \end{itemize}
-This completes the proof.
+Combining $\sdepth(I_{n,d}) \ge d+4$ for all $d \ge 1, n \ge 5d+4$ with Lemma~\ref{lem:upper} (which gives $\lfloor (n-d)/(d+1) \rfloor = 4$ whenever $5d+4 \le n < 6d+5$) establishes both (a) and (b).
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:chen}]
-The exact values follow immediately from Theorem~\ref{thm:main2}(a) for $(d,n) \in \{(2,14),(2,15),(2,16),(3,19),(3,20),(3,21),(3,22)\}$. For any $1 \le d \le n$, the Hilbert depth satisfies $\sdepth(I_{n,d}) \le \hdepth(I_{n,d}) \le d + \lfloor (n-d)/(d+1) \rfloor$ (the second inequality follows from the degree-$(d+1)$ alternating sum $\beta_{d+1}^{q}(I_{n,d}) = \binom{n}{d+1} - (q-d)\binom{n}{d} < 0$ for $q > d + \lfloor (n-d)/(d+1) \rfloor$). Hence equality holds for all $1 \le d \le n < 6d+5$.
+The seven exact values follow immediately from Theorem~\ref{thm:main2}(a). Recall that the \emph{Hilbert depth} $\hdepth(M)$ of a finitely generated graded $S$-module $M$ is the maximum depth of a finite graded vector-space decomposition $M \cong \bigoplus_i K[Z_i](-a_i)$ (a \emph{Hilbert decomposition}), so every Stanley decomposition induces a Hilbert decomposition and hence $\sdepth(M) \le \hdepth(M)$. The standard graded Hilbert series of $I_{n,d}$ is
+\[
+H_{I_{n,d}}(z) = \sum_{i=d}^n \binom{n}{i} \frac{z^i}{(1-z)^i},
+\]
+and a necessary condition for $\hdepth(I_{n,d}) \ge q$ is that $(1-z)^q H_{I_{n,d}}(z)$ have nonnegative power-series coefficients. Its coefficient of $z^{d+1}$ is
+\[
+\binom{n}{d+1} - (q-d)\binom{n}{d},
+\]
+which is strictly negative whenever $q > d + \lfloor (n-d)/(d+1) \rfloor$. Thus $\sdepth(I_{n,d}) \le \hdepth(I_{n,d}) \le d + \lfloor (n-d)/(d+1) \rfloor$, so equality holds for all $1 \le d \le n < 6d+5$.
 \end{proof}
 
 \section{Verification Summary and Lean Formalization Scope}\label{sec:verify}
 
-Table~\ref{tab:exact-cases} summarizes the exact finite verification runs executed by \texttt{scripts/verify\_zero\_float.py} (pure integer arithmetic; AST counts: 0 float constants, 0 \texttt{float()} calls, 0 floating-point imports, 0 true divisions). Table~\ref{tab:lean} lists verbatim all 33 declarations audited in \texttt{lean/AuditAxioms.lean}.
+Table~\ref{tab:exact-cases} summarizes the exact integer verification runs executed by \texttt{scripts/\allowbreak verify\_zero\_float.py} (AST syntactic scan of that script: $(0,0,0,0)$). For every row, \emph{every} subset inside every constructed interval (including tops strictly above the target depth, such as the 8{,}190 size-8 tops of $I_{19,3}$ and the 161{,}920 size-9 tops of $I_{24,4}$) is checked for collisions, with zero collisions and zero uncovered subsets below the target depth.
 
 \begin{table}[ht]
 \centering
-\caption{Exact integer interval-partition verification runs in \texttt{scripts/verify\_zero\_float.py}. Zero collisions and zero uncovered subsets below the target depth occur in every row.}
+\caption{Exact integer interval-partition verification runs in \texttt{scripts/verify\_zero\_float.py}. Every subset in every interval, including tops strictly above the target depth, is checked for collisions.}
 \label{tab:exact-cases}
-\begin{tabular}{@{}rrrrrrl@{}}
+\footnotesize
+\begin{tabular}{@{}rrrrrrrl@{}}
 \toprule
-Ideal & $k$ & Target & Subsets checked & Level-$d$ & Top singletons & Construction \\
+Ideal & $k$ & Target & Subsets $\le$ target & Above target & Level-$d$ & Top singletons & Construction \\
 \midrule
-$I_{8,2}$ & 2 & 4 & 154 & 28 & 42 & $f_3$ (pure circular) \\
-$I_{11,2}$ & 3 & 5 & 1{,}012 & 55 & 242 & $f_4 + g_2$ \\
-$I_{15,3}$ & 3 & 6 & 9{,}828 & 455 & 2{,}912 & $f_4 + g_2$ \\
-$I_{14,2}$ & 4 & 6 & 6{,}461 & 91 & 1{,}729 & $f_5 + f_3 + 52$ $\mathbb{Z}_{14}$-orbit rules \\
-$I_{19,3}$ & 4 & 7 & 93{,}993 & 969 & 31{,}977 & $f_5 + g_3 + 11{,}628$-int cert \\
-$I_{24,4}$ & 4 & 8 & 1{,}269{,}301 & 10{,}626 & 330{,}165 & $f_5 + g_3$ (Thm.~\ref{thm:main1} boundary) \\
+$I_{8,2}$ & 2 & 4 & 154 & 0 & 28 & 42 & $f_3$ (pure circular) \\
+$I_{11,2}$ & 3 & 5 & 1{,}012 & 0 & 55 & 242 & $f_4 + g_2$ \\
+$I_{15,3}$ & 3 & 6 & 9{,}828 & 0 & 455 & 2{,}912 & $f_4 + g_2$ \\
+$I_{14,2}$ & 4 & 6 & 6{,}461 & 0 & 91 & 1{,}729 & $f_5 + f_3 + 52$ $\mathbb{Z}_{14}$-orbit rules \\
+$I_{17,2}$ & 5 & 6 & 21{,}760 & 2{,}924 & 136 & 5{,}100 & $f_6 + g_3$ (analytical anchor) \\
+$I_{19,3}$ & 4 & 7 & 93{,}993 & 8{,}190 & 969 & 23{,}787 & $f_5 + g_3$ (partial abs., analytical) \\
+$I_{24,4}$ & 4 & 8 & 1{,}269{,}301 & 161{,}920 & 10{,}626 & 330{,}165 & $f_5 + g_3$ (full abs., analytical) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Table~\ref{tab:lean} summarizes all 30 declarations audited in \texttt{lean/\allowbreak AuditAxioms.lean} (paraphrased mathematical scopes; exact formal types are in \texttt{lean/\allowbreak SquarefreeVeronese.lean}). These declarations cover arithmetic identities, partial-absorption bounds, abstract double induction, counting identities, and two small kernel-checked partitions ($I_{5,2}$ and $I_{8,2}$). They do \emph{not} formalize the circular block-structure theory, the no-superset lemma, partial-absorption disjointness, Theorem~\ref{thm:main1} or Theorem~\ref{thm:main2} as statements about Stanley depth, or the finite partition of $I_{14,2}$.
+
 \begin{table}[ht]
 \centering
-\caption{Complete verbatim list of all 33 audited Lean~4.36.0 declarations in \texttt{lean/SquarefreeVeronese.lean} (pure-\texttt{Init}, \texttt{warningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{lake env leanchecker --fresh SquarefreeVeronese} PASS, axioms $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$).}
+\caption{Summary of all 30 audited Lean~4.36.0 declarations in \texttt{lean/SquarefreeVeronese.lean} (paraphrased scopes; pure-\texttt{Init}, \texttt{warningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{lake env leanchecker --fresh SquarefreeVeronese} PASS, axioms $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$). Exact formal types reside in the source file.}
 \label{tab:lean}
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
 \toprule
-Declaration name & Exact formalized scope \\
+Declaration name & Summarized formal statement (over $\mathbb{N}$) \\
 \midrule
-\texttt{thm1\_threshold\_iff} & $(k-1)(d+k) \le (d+1)(k+1) \iff k^2 \le 2d+2k+1$ ($k \ge 3$) \\
 \texttt{thm1\_exact\_n\_succ} & $(d+1)k+d+1 = (d+1)(k+1)$ \\
-\texttt{thm1\_monotone\_level} & $(s+1)(d+l+1) \le (s+1)(d+s+2)$ ($l \le s+1$) \\
-\texttt{thm1\_top\_size\_ge} & $d+l+s \ge d+s+2$ ($l \ge 2$) \\
-\texttt{thm1\_singleton\_size\_ge} & $d+l \ge d+s+2$ ($l \ge s+2$) \\
-\texttt{thm1\_lower\_bound\_params} & Parameter bounds for $s = t-d-2$ ($d+4 \le t \le d+k$) \\
-\texttt{thm1\_quad\_equiv} & $t(t-d-1) \le n+1 \iff (2t-(d+1))^2 \le (d+1)^2+4(n+1)$ \\
-\texttt{thm1\_gls\_step\_bound} & $s(d+l+1) \le n-(d+l)$ from $(s+1)(d+s+2) \le n+1$ \\
-\texttt{thm1\_dummy\_m\_identities} & $m > n$ and $m - (s+1)n = s$ for $m = (n+1)s+n$ \\
-\texttt{thm1\_dummy\_capacity} & $m - (2n-(d+l)) \le s(n-(d+l))$ (dummy absorption) \\
-\texttt{thm1\_dummy\_range} & $2n-(d+l) < (n+1)s+n$ ($s \ge 1, d+l \le n$) \\
+\texttt{thm1\_threshold\_iff} & $k \ge 3 \implies ((d+k)+(k-2)(d+k-1) \le (d+1)k+d \iff (k-1)(k-2) \le 2d)$ \\
+\texttt{thm1\_quad\_equiv} & $t \ge d+4, n \ge 1 \implies (t+(t-d-2)(t-1) \le n \iff (2t-d-2)^2 \le d^2+4(n-1))$ \\
+\texttt{thm1\_lower\_bound\_params} & $d+4 \le t \le d+k \implies s \ge 2, s+1 \le k-1, k \ge 4$ for $s = t-d-2$ \\
+\texttt{thm1\_dummy\_m\_identities} & $s \ge 1 \implies (n+1)s+n > n$ and $((n+1)s+n)-(s+1)n = s$ \\
+\texttt{thm1\_dummy\_range} & $s \ge 1, r \le n \implies 2n-r < (n+1)s+n$ \\
+\texttt{thm1\_partial\_dummy\_gap\_eq} & $(n+1)s+n+(s+1)r = (s+1)n+s+(s+1)r$ \\
+\texttt{thm1\_partial\_top\_and\_admissible} & $s=t-d-2, t \ge d+4, d+2 \le r \le t-1, t+s(t-1) \le n \implies (s+1)r < n$ and $r+\min(s,n-(s+1)r) \ge t$ \\
+\texttt{thm1\_top\_size\_ge} & $l \ge 2 \implies d+l+s \ge d+s+2$ \\
+\texttt{thm1\_singleton\_size\_ge} & $l \ge s+2 \implies d+l \ge d+s+2$ \\
 \texttt{thm1\_gap\_size\_l0} & $((d+1)k+d)-(k+1)d = k$ \\
 \texttt{thm1\_binom\_count\_l0} & $((d+1)k+d)-d = k(d+1)$ \\
-\texttt{thm1\_induction\_step\_ineq} & $L \le (\eta-1)+\eta M \implies L+1 \le \eta(M+1)$ \\
-\texttt{thm1\_prefix\_merge\_ineq} & Prefix-length addition inequality for Lem.~\ref{lem:cross-disjoint} \\
-\texttt{thm1\_strict\_prefix\_prevents\_end} & Proper-prefix bound excludes block termination \\
-\texttt{thm1\_weakens\_gls} & GLS hypothesis implies Thm.~\ref{thm:main1} hypothesis ($k \ge 3$) \\
-\texttt{thm1\_c5\_analytic\_bound} & $3(d+4) \le 5(d+1)$ for all $d \ge 4$ \\
-\texttt{thm1\_c6\_analytic\_bound} & $4(d+5) \le 6(d+1)$ for all $d \ge 7$ \\
-\texttt{thm1\_c7\_analytic\_bound} & $5(d+6) \le 7(d+1)$ for all $d \ge 12$ \\
-\texttt{thm1\_savings\_over\_gls} & $(k^2-k-1) - \lfloor (k^2-2k)/2 \rfloor = \lfloor (k^2-1)/2 \rfloor$ ($k \ge 4$) \\
-\texttt{thm2\_upper\_bound\_arith} & $((d+1)k+d+r-d)/(d+1) = k$ ($r \le d$) \\
-\texttt{thm2\_c5\_range\_upper} & $(n-d)/(d+1) = 4$ for $5d+4 \le n < 6d+5$ \\
-\texttt{thm2\_double\_induction} & Abstract double induction (Lem.~\ref{lem:induction}) for general $k$ \\
-\texttt{thm2\_c5\_double\_induction} & Instantiation of double induction at $k=4$ ($c=5$) \\
-\texttt{thm2\_c5\_case\_params} & Exact arithmetic checks for $d=1,2,3,4$ at $c=5$ \\
+\texttt{thm1\_suffix\_contradiction} & $\eta \ge 1, L \ge \eta c, L \le (\eta-1)+\eta d', d'+1 \le c \implies \mathrm{False}$ \\
+\texttt{thm1\_weakens\_gls} & $k \ge 4, k(d+k) \le (d+1)(k+1) \implies (k-1)(k-2) \le 2d$ \\
+\texttt{thm1\_c5\_analytic\_bound} & $d \ge 3 \implies (4-1)(4-2) \le 2d$ \\
+\texttt{thm1\_c6\_analytic\_bound} & $d \ge 6 \implies (5-1)(5-2) \le 2d$ \\
+\texttt{thm1\_c7\_analytic\_bound} & $d \ge 10 \implies (6-1)(6-2) \le 2d$ \\
+\texttt{thm1\_savings\_over\_gls} & $k \ge 4 \implies (k^2-k-1) - \lfloor (k-1)(k-2)/2 \rfloor = \lfloor (k^2+k-4)/2 \rfloor$ \\
+\texttt{thm2\_upper\_bound\_arith} & $r \le d \implies \lfloor ((d+1)k+d+r-d)/(d+1) \rfloor = k$ \\
+\texttt{thm2\_c5\_range\_upper} & $d \ge 1, 5d+4 \le n < 6d+5 \implies \lfloor (n-d)/(d+1) \rfloor = 4$ \\
+\texttt{thm2\_double\_induction} & Abstract self-contained double induction (using $d=1$ monotonicity) \\
+\texttt{thm2\_c5\_double\_induction} & Instantiation of \texttt{thm2\_double\_induction} at $k=4$ ($c=5$) \\
+\texttt{thm2\_c5\_case\_params} & Exact parameter checks for $c=5$ and anchor $(17,2)$ \\
 \texttt{i14\_2\_level\_counts} & Exact level-by-level arithmetic counts for $I_{14,2}$ \\
-\texttt{i19\_3\_level\_counts} & Exact level-by-level arithmetic counts for $I_{19,3}$ \\
+\texttt{i19\_3\_level\_counts} & Exact level-by-level arithmetic counts for $I_{19,3}$ (incl.\ $3438+8190=11628$) \\
 \texttt{i24\_4\_level\_counts} & Exact level-by-level arithmetic counts for $I_{24,4}$ \\
-\texttt{cor3\_exact\_values} & Exact formula values for $I_{14..16,2}$ and $I_{19..22,3}$ \\
+\texttt{cor4\_exact\_values} & Floor evaluations $d+\lfloor(n-d)/(d+1)\rfloor$ for $I_{14..16,2}$ and $I_{19..22,3}$ \\
 \texttt{binom\_c5\_identities} & Exact binomial evaluations $\binom{14}{2..6}$ and $\binom{19}{3..7}$ \\
-\texttt{I\_5\_2\_f2\_partition\_valid} & Kernel check (\texttt{decide}) of $f_2$ partition for $I_{5,2}$ ($k=1$) \\
-\texttt{I\_8\_2\_f3\_partition\_valid} & Kernel check (\texttt{decide}) of $f_3$ partition for $I_{8,2}$ ($k=2$) \\
+\texttt{I\_5\_2\_f2\_partition\_valid} & Kernel check (\texttt{decide}) of $f_2$ partition for sizes 2 to 3 of $I_{5,2}$ \\
+\texttt{I\_8\_2\_f3\_partition\_valid} & Kernel check (\texttt{decide}) of $f_3$ + singletons for sizes 2 to 4 of $I_{8,2}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \appendix
-\section{Exact Finite Certificates and Reproduction}\label{app:certs}
+\section{Finite Certificate for \texorpdfstring{$I_{14,2}$}{I(14,2)} and Reproducibility}\label{app:certs}
 
 \subsection{The 52 \texorpdfstring{$\mathbb{Z}_{14}$}{Z14}-Orbit Matching Rules for \texorpdfstring{$I_{14,2}$}{I(14,2)}}
 
-Using 0-based vertex labels $\{0,1,\dots,13\}$, Table~\ref{tab:orbit-rules} reproduces verbatim all 52 rules $(X, x)$ from \texttt{data/matching\_14\_2.json}. Each rule expands to the 14 distinct intervals $[(X+r) \bmod 14,\, ((X \cup \{x\}) + r) \bmod 14]$ for $r \in \{0,\dots,13\}$, yielding all 728 matched intervals between $U_5$ and $U_6$ in Theorem~\ref{thm:main2} ($d=2$).
+Using 0-based vertex labels $\{0,1,\dots,13\}$, Table~\ref{tab:orbit-rules} reproduces verbatim all 52 rules $(X, x)$ from \texttt{data/\allowbreak matching\_14\_2.json}. The JSON file is a top-level array of 52 two-element arrays \texttt{[X, x]}, where \texttt{X} is a sorted list of 5 distinct integers in $\{0,\dots,13\}$ and \texttt{x} is an integer in $\{0,\dots,13\} \setminus X$. Each rule expands to the 14 intervals $[(X+r) \bmod 14,\, ((X \cup \{x\})+r) \bmod 14]$ for $r \in \{0,\dots,13\}$, yielding 728 intervals between $U_5$ and $U_6$ in Theorem~\ref{thm:main2} ($d=2$).
 
 \begin{table}[ht]
 \centering
@@ -461,13 +482,32 @@ Using 0-based vertex labels $\{0,1,\dots,13\}$, Table~\ref{tab:orbit-rules} repr
 \input{orbit_rules_14_2.tex}
 \end{table}
 
-\subsection{Compact Matching Certificate for \texorpdfstring{$I_{19,3}$}{I(19,3)}}
+\subsection{Hand-Checkable Verification of Membership in \texorpdfstring{$U_5$}{U5} and \texorpdfstring{$U_6$}{U6}}
 
-The file \texttt{data/matching\_19\_3\_adds.json} stores a JSON object with keys \texttt{n} ($19$), \texttt{d} ($3$), \texttt{num\_u6} ($11{,}628$), and \texttt{adds} (a list of $11{,}628$ integers in $\{0,\dots,18\}$). Using 0-based vertex labels $\{0,\dots,18\}$, let $U_6$ be the sorted list (in lexicographic order of sorted 6-tuples) of all 6-subsets of $\{0,\dots,18\}$ not covered by $\scrI_{19,3,5}$ (pure circular, $\eta = 5$) or by $\{ [D, g_3(D)] \in \scrI_{19,5,3} : D \text{ uncovered by } \scrI_{19,3,5} \}$ ($m = 59$, $\eta = 3$). For index $i \in \{0,\dots,11627\}$, entry \texttt{adds[i]} is the element $y \in \{0,\dots,18\} \setminus U_6[i]$ pairing $U_6[i]$ with $U_6[i] \cup \{y\} \in U_7$.
+Up to cyclic translation modulo 14, the 91 top sets of $\scrP_0 = \scrI_{14,2,5}$ fall into exactly seven orbits:
+\[
+\{0,1,2,3,4,4+p\} \quad (1 \le p \le 5), \qquad
+p=6:\; \{0,1,2,3,8,9\}, \qquad
+p=7:\; \{0,1,2,7,8,9\}.
+\]
+Checking each printed source $X$ against these seven templates excludes $\scrP_0$-coverage. The full family $\{[D, f_3(D)] : D \in \binom{[14]}{4}\}$ covers every 5-subset exactly once; for $X = \{a_0 < a_1 < a_2 < a_3 < a_4\}$, its unique $f_3$-predecessor $D$ is obtained by deleting $a_j$, where $j$ is the last index minimizing $3j - a_j$. For every row in Table~\ref{tab:orbit-rules}, this predecessor $D$ lies in a $\scrP_0$-top of template parameter $p$ given in rule order by:
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+Rules 1 to 13: & $7,6,1,2,3,4,5,6,6,6,1,7,1$ \\
+Rules 14 to 26: & $1,6,1,1,2,3,4,5,2,3,4,7,5$ \\
+Rules 27 to 39: & $2,6,2,2,3,4,5,1,2,3,4,3,5$ \\
+Rules 40 to 52: & $3,4,4,7,5,6,5,6,1,2,3,4,5$
+\end{tabular}
+\end{center}
+Hence no printed source $X$ is covered by the second-stage $f_3$ intervals (whose bottoms are uncovered 4-subsets), so every shifted source lies in $U_5$. Similarly, no target $W = X \cup \{x\}$ is covered by $\scrP_0$, and the only 14 target rows admitting a valid $f_3$-top decomposition (two removed gaps yielding two open arcs of lengths three times their marked counts and satisfying Definition~\ref{def:block}(iv)) are rows $1,2,3,4,5,6,7,9,31,32,49,50,51,52$; in each of those 14 rows, taking gaps $\{0,1\}$ leaves a 4-subset covered by $\scrP_0$ with template parameters $6,5,1,2,3,4,5,7,3,4,2,3,4,5$ respectively. Thus every shifted target lies in $U_6$. Stabilizer triviality ($\gcd(5,14)=1$ for sources, and non-invariance under shift by $7$ for all 52 targets) plus pairwise distinctness of the 52 cyclic difference words for both sources and targets completes the check that the 728 intervals are valid and pairwise disjoint.
 
-\subsection{Reproduction Commands}
+\subsection{Repository and Reproduction Commands}
 
-All checks run directly from the repository root with standard Python~3.12 (\texttt{pytest}, \texttt{mpmath}) and Lean~4.36.0:
+The complete source code, certificate \texttt{data/\allowbreak matching\_14\_2.json}, checksum manifest \texttt{SHA256SUMS}, Lean~4.36.0 formalization, and GitHub Actions CI workflow are publicly archived under the MIT license at
+\[
+\text{\url{https://github.com/lluiseriksson/squarefree-veronese-sdepth}} \quad (\text{release tag \texttt{v2.0}}).
+\]
+With Python~3.12 (\texttt{pytest}, \texttt{mpmath}) and Lean~4.36.0 (via \texttt{elan}), all checks run from the repository root:
 \begin{verbatim}
 python scripts/verify_zero_float.py
 python scripts/hp_check.py

@@ -1,6 +1,5 @@
-import ast
+import itertools
 import json
-import math
 import os
 import sys
 
@@ -18,6 +17,7 @@ def test_summary_exact_counts():
     with open(os.path.join(ROOT, "data", "summary.json"), "r", encoding="utf-8") as f:
         summary = json.load(f)
     assert summary["ast_verify_zero_float"] == [0, 0, 0, 0]
+
     i14 = summary["I_14_2"]
     assert i14["collisions"] == 0 and i14["uncovered_below_6"] == 0
     assert i14["total_subsets_2_to_6"] == 6461
@@ -26,28 +26,39 @@ def test_summary_exact_counts():
     assert i14["level5_orbit_rules"] == 52
     assert i14["level5_matched_intervals"] == 728
     assert i14["level6_singletons"] == 1729
+    assert i14["f5_top_orbits"] == 7
+
+    i17 = summary["I_17_2"]
+    assert i17["collisions"] == 0 and i17["uncovered_below_target"] == 0
+    assert i17["target"] == 6
 
     i19 = summary["I_19_3"]
-    assert i19["collisions"] == 0 and i19["uncovered_below_7"] == 0
-    assert i19["total_subsets_3_to_7"] == 93993
-    assert i19["level3_f5_intervals"] == 969
-    assert i19["level5_gls_f3_intervals"] == 5814
-    assert i19["level6_matched_intervals"] == 11628
-    assert i19["level7_singletons"] == 31977
+    assert i19["collisions"] == 0 and i19["uncovered_below_target"] == 0
+    assert i19["total_subsets_d_to_target"] == 93993
+    assert i19["covered_above_target_checked"] == 8190
+    assert i19["interval_counts"] == {"3": 969, "5": 5814, "6": 11628, "7": 23787}
 
     i24 = summary["I_24_4"]
     assert i24["collisions"] == 0 and i24["uncovered_below_target"] == 0
     assert i24["total_subsets_d_to_target"] == 1269301
+    assert i24["covered_above_target_checked"] == 161920
     assert i24["interval_counts"] == {"4": 10626, "6": 70840, "7": 161920, "8": 330165}
 
 
 def test_block_structure_axioms_I_14_2():
-    # Every 2-subset with delta=5 gives exact top size 6
-    import itertools
     for C in itertools.combinations(range(14), 2):
-        blocks, gaps = vzf.verify_block_structure(14, C, 5)
+        blocks, gaps = vzf.block_structure_greedy(14, C, 5, verify_axioms=True)
         assert len(gaps) == 4
         assert sum(ln for _, ln in blocks) == 10
+
+
+def test_block_structure_adjacent_blocks_and_wrap():
+    # Referee's empty-gap adjacent-blocks example: m=5, eta=2, A={0, 2} (0-based for {1, 3})
+    blocks, gaps = vzf.block_structure_greedy(5, [0, 2], 2, verify_axioms=True)
+    assert len(blocks) == 2 and gaps == [4]
+    # Referee's wrapping-block counterexample to old Lemma 2.6 proof: n=5, d=1, l=0, s=1, D={0}
+    top, rg, dg = vzf.hcr_top(5, [0], 1, check_axioms=True)
+    assert rg == 1 and dg == 0 and len(top) == 2
 
 
 def test_I_14_2_orbit_certificate_integrity():
@@ -57,28 +68,32 @@ def test_I_14_2_orbit_certificate_integrity():
     assert res["level6_singletons"] == 1729
 
 
-def test_I_19_3_matching_certificate_integrity():
-    res = vzf.verify_I_19_3()
-    assert res["level6_matched_intervals"] == 11628
-    assert res["level7_singletons"] == 31977
+def test_I_19_3_analytical_partial_absorption():
+    res = vzf.verify_I_19_3_analytical()
+    assert res["real_gap_hist"]["r6_rg1"] == 3438
+    assert res["real_gap_hist"]["r6_rg2"] == 8190
+    assert res["covered_above_target_checked"] == 8190
+    assert res["interval_counts"]["7"] == 23787
 
 
-def test_small_exact_kssy_cases():
-    r8 = vzf.verify_small_exact(8, 2, 2)
-    assert r8["collisions"] == 0 and r8["uncovered_below_target"] == 0
-    r11 = vzf.verify_small_exact(11, 2, 3)
-    assert r11["collisions"] == 0 and r11["uncovered_below_target"] == 0
-    r15 = vzf.verify_small_exact(15, 3, 3)
-    assert r15["collisions"] == 0 and r15["uncovered_below_target"] == 0
+def test_small_exact_cases():
+    for n, d, k, tgt in [(8, 2, 2, 4), (11, 2, 3, 5), (15, 3, 3, 6), (17, 2, 5, 6)]:
+        r = vzf.verify_exact_construction(n, d, k, tgt, check_all_levels=True)
+        assert r["collisions"] == 0 and r["uncovered_below_target"] == 0
 
 
-def test_gls_threshold_savings_exact():
+def test_quadratic_threshold_savings_exact():
     for k in range(4, 40):
         d_gls = k * k - k - 1
-        d_ours = (k * k - 2 * k) // 2
-        assert (k - 1) * (d_ours + k) <= (d_ours + 1) * (k + 1)
-        assert (k - 1) * (d_ours - 1 + k) > d_ours * (k + 1)
-        assert d_gls - d_ours == (k * k - 1) // 2
+        d_ours = ((k - 1) * (k - 2)) // 2
+        s = k - 2
+        t = d_ours + k
+        n_ok = (d_ours + 1) * k + d_ours
+        assert n_ok >= t + s * (t - 1)
+        dm = d_ours - 1
+        n_bad = (dm + 1) * k + dm
+        assert n_bad < (dm + k) + s * (dm + k - 1)
+        assert d_gls - d_ours == (k * k + k - 4) // 2
 
 
 def test_c5_band_upper_bound():
@@ -88,7 +103,8 @@ def test_c5_band_upper_bound():
         assert d + (6 * d + 5 - d) // (d + 1) == d + 5
 
 
-def test_no_true_div_in_lean_or_data():
-    for fn in ("matching_14_2.json", "matching_19_3_adds.json", "summary.json"):
+def test_data_files_present():
+    for fn in ("matching_14_2.json", "summary.json"):
         p = os.path.join(ROOT, "data", fn)
         assert os.path.exists(p) and os.path.getsize(p) > 0
+    assert not os.path.exists(os.path.join(ROOT, "data", "matching_19_3_adds.json"))
