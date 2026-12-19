@@ -1,0 +1,192 @@
+{
+  "ast_verify_zero_float": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "small_exact": [
+    {
+      "n": 8,
+      "d": 2,
+      "k": 2,
+      "target": 4,
+      "total_subsets_d_to_target": 154,
+      "interval_counts": {
+        "2": 28,
+        "4": 42
+      },
+      "collisions": 0,
+      "uncovered_below_target": 0
+    },
+    {
+      "n": 11,
+      "d": 2,
+      "k": 3,
+      "target": 5,
+      "total_subsets_d_to_target": 1012,
+      "interval_counts": {
+        "2": 55,
+        "4": 165,
+        "5": 242
+      },
+      "collisions": 0,
+      "uncovered_below_target": 0
+    },
+    {
+      "n": 15,
+      "d": 3,
+      "k": 3,
+      "target": 6,
+      "total_subsets_d_to_target": 9828,
+      "interval_counts": {
+        "3": 455,
+        "5": 1638,
+        "6": 2912
+      },
+      "collisions": 0,
+      "uncovered_below_target": 0
+    }
+  ],
+  "I_14_2": {
+    "n": 14,
+    "d": 2,
+    "k": 4,
+    "target": 6,
+    "total_subsets_2_to_6": 6461,
+    "level2_f5_intervals": 91,
+    "level4_f3_intervals": 455,
+    "level5_orbit_rules": 52,
+    "level5_matched_intervals": 728,
+    "level6_singletons": 1729,
+    "u5_count": 728,
+    "u6_count": 2457,
+    "collisions": 0,
+    "uncovered_below_6": 0
+  },
+  "I_19_3": {
+    "n": 19,
+    "d": 3,
+    "k": 4,
+    "target": 7,
+    "total_subsets_3_to_7": 93993,
+    "level3_f5_intervals": 969,
+    "level5_gls_f3_intervals": 5814,
+    "level6_matched_intervals": 11628,
+    "level7_singletons": 31977,
+    "u6_count": 11628,
+    "u7_count": 43605,
+    "collisions": 0,
+    "uncovered_below_7": 0
+  },
+  "I_24_4": {
+    "n": 24,
+    "d": 4,
+    "k": 4,
+    "target": 8,
+    "total_subsets_d_to_target": 1269301,
+    "interval_counts": {
+      "4": 10626,
+      "6": 70840,
+      "7": 161920,
+      "8": 330165
+    },
+    "collisions": 0,
+    "uncovered_below_target": 0
+  },
+  "algebraic": {
+    "threshold_rows": [
+      {
+        "k": 3,
+        "c": 4,
+        "d_gls": 5,
+        "d_ours": 1,
+        "saved": 4,
+        "n_ours": 7,
+        "n_gls": 23
+      },
+      {
+        "k": 4,
+        "c": 5,
+        "d_gls": 11,
+        "d_ours": 4,
+        "saved": 7,
+        "n_ours": 24,
+        "n_gls": 59
+      },
+      {
+        "k": 5,
+        "c": 6,
+        "d_gls": 19,
+        "d_ours": 7,
+        "saved": 12,
+        "n_ours": 47,
+        "n_gls": 119
+      },
+      {
+        "k": 6,
+        "c": 7,
+        "d_gls": 29,
+        "d_ours": 12,
+        "saved": 17,
+        "n_ours": 90,
+        "n_gls": 209
+      },
+      {
+        "k": 7,
+        "c": 8,
+        "d_gls": 41,
+        "d_ours": 17,
+        "saved": 24,
+        "n_ours": 143,
+        "n_gls": 335
+      },
+      {
+        "k": 8,
+        "c": 9,
+        "d_gls": 55,
+        "d_ours": 24,
+        "saved": 31,
+        "n_ours": 224,
+        "n_gls": 503
+      },
+      {
+        "k": 9,
+        "c": 10,
+        "d_gls": 71,
+        "d_ours": 31,
+        "saved": 40,
+        "n_ours": 319,
+        "n_gls": 719
+      },
+      {
+        "k": 10,
+        "c": 11,
+        "d_gls": 89,
+        "d_ours": 40,
+        "saved": 49,
+        "n_ours": 450,
+        "n_gls": 989
+      },
+      {
+        "k": 11,
+        "c": 12,
+        "d_gls": 109,
+        "d_ours": 49,
+        "saved": 60,
+        "n_ours": 599,
+        "n_gls": 1319
+      },
+      {
+        "k": 12,
+        "c": 13,
+        "d_gls": 131,
+        "d_ours": 60,
+        "saved": 71,
+        "n_ours": 792,
+        "n_gls": 1715
+      }
+    ],
+    "improved_pairs_d1_40_k3_25": 583
+  }
+}
